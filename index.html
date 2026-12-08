@@ -307,183 +307,41 @@
 
     <!-- STEP 8 STYLE START: 핵심 비율 다각화 분석 -->
 <style id="portal-analysis-style">
-    /* 첫 번째 분석 탭에만 적용 */
-    #section-tab1 {
-        min-width: 0;
-    }
-
-    #section-tab1 > div {
-        min-width: 0;
-        padding: 20px;
-    }
-
-    /* 행정동 선택: 같은 너비로 정렬 */
-    #section-tab1 #checkboxContainer {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        gap: 8px;
-        padding: 12px;
-    }
-
-    #section-tab1 #checkboxContainer > label {
-        min-width: 0;
-        min-height: 44px;
-        margin: 0;
-        padding: 8px 10px;
-        justify-content: center;
-        border: 1px solid #dce4ec;
-        border-radius: 8px;
-        background-color: #ffffff;
-    }
-
-    #section-tab1 #checkboxContainer > label > span {
-        white-space: nowrap;
-        font-size: 13px;
-    }
-
-    #section-tab1 #checkboxContainer > label:hover {
-        border-color: #6ee7b7;
-        background-color: #f0fdf4;
-    }
-
-    #section-tab1 #checkboxContainer > label:has(input:checked) {
-        border-color: #059669;
-        background-color: #ecfdf5;
-        box-shadow: inset 0 0 0 1px #059669;
-    }
-
-    #section-tab1 #checkboxContainer input:checked + span {
-        color: #065f46;
-    }
-
-    #section-tab1 #checkboxContainer > label:focus-within {
-        outline: 2px solid #2563eb;
-        outline-offset: 2px;
-    }
-
-    /* 네 가지 분석 카드 제목 */
-    #section-tab1 > div > h3 {
-        padding-bottom: 12px;
-        border-bottom: 1px solid #e2e8f0;
-        font-size: 17px;
-        line-height: 1.5;
-    }
-
-    #section-tab1 > div > h3 > span {
-        flex-shrink: 0;
-        width: 5px;
-        height: 20px;
-    }
-
-    /* 제목 바로 아래의 기존 차트 grid */
-    #section-tab1 > div > h3 + .grid {
-        gap: 16px;
-        min-width: 0;
-    }
-
-    #section-tab1 > div > h3 + .grid > div,
-    #section-tab1 > div > h3 + .grid > div > div {
-        min-width: 0;
-    }
-
-    /* 막대차트 카드, 레이더차트 카드, Point 카드 */
-    #section-tab1 > div > h3 + .grid > div:first-child,
-    #section-tab1 > div > h3 + .grid > div:last-child > div {
-        padding: 16px;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        background-color: #f8fafc;
-    }
-
-    #section-tab1 h4 {
-        color: #334155;
-        font-size: 13px;
-        line-height: 1.5;
-    }
-
-    /* 설명은 기존 차트 색상과 연결을 유지 */
-    #section-tab1 [id^="dynamicInsightContainer_"] {
-        gap: 10px;
-    }
-
-    #section-tab1 [id^="dynamicInsightContainer_"] p {
-        font-size: 12px;
-        line-height: 1.7;
-        overflow-wrap: anywhere;
-    }
-
-    #section-tab1 [id^="dynamicFootnote_"] {
-        line-height: 1.7;
-        overflow-wrap: anywhere;
-    }
-
-    /* 태블릿: 행정동 선택을 네 열로 */
-    @media (max-width: 1099px) {
-        #section-tab1 #checkboxContainer {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-    }
-
-    /* 차트가 세로로 배치되는 화면 */
-    @media (max-width: 1023px) {
-        #section-tab1 > div > h3 + .grid {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        /* 막대차트 영역의 높이를 명확하게 지정 */
-        #section-tab1 > div > h3 + .grid > div:first-child {
-            height: 420px;
-            min-height: 420px;
-        }
-
-        #section-tab1 > div > h3 + .grid > div:first-child > div {
-            min-height: 0;
-        }
-
-        /* 레이더차트와 Point를 담는 오른쪽 열 */
-        #section-tab1 > div > h3 + .grid > div:last-child {
-            height: auto;
-            min-height: 0;
-        }
-
-        /* 레이더차트 영역 */
-        #section-tab1 > div > h3 + .grid > div:last-child > div:first-child {
-            height: 350px;
-            min-height: 350px;
-        }
-
-        #section-tab1 > div > h3 + .grid > div:last-child > div:first-child > div {
-            height: auto;
-            min-height: 0;
-        }
-
-        /* 작은 화면에서는 Point를 페이지 스크롤로 읽기 */
-        #section-tab1 > div > h3 + .grid > div:last-child > div:last-child {
-            min-height: 0;
-            overflow: visible;
-        }
-    }
-
-    @media (max-width: 767px) {
-        #section-tab1 > div {
-            padding: 16px;
-        }
-
-        #section-tab1 #checkboxContainer {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            padding: 10px;
-        }
-
-        #section-tab1 > div > h3 {
-            font-size: 16px;
-        }
-    }
-
-    @media (max-width: 479px) {
-        #section-tab1 #checkboxContainer {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
+#section-tab1 [hidden]{display:none!important}
+.cmp-head{margin-bottom:18px}.cmp-head h2{font-size:clamp(24px,3vw,30px);font-weight:800;color:#204b40}
+.cmp-head p,.cmp-selector fieldset>p{color:#485d52;font-size:16px;line-height:1.6}
+.cmp-layout{display:grid;grid-template-columns:minmax(216px,248px) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.cmp-selector,.cmp-book{min-width:0}.cmp-selector{background:#faf9f3;border-block:2px solid #6c8878;padding:16px}
+.cmp-selector legend,.cmp-topic h4{font-size:19px;font-weight:700}.cmp-selector fieldset{min-width:0}
+#section-tab1 #checkboxContainer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;margin:10px 0;padding:0;border:0;background:none}
+#checkboxContainer>label{display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 7px;border:1px solid #c3cfc6;border-radius:3px;font-size:16px;cursor:pointer;line-height:1.25}
+#checkboxContainer input{width:17px;height:17px}
+#checkboxContainer>label:has(:checked){border-color:#347158;background:#e5f2e8;font-weight:700}
+.cmp-selection{border-top:1px solid #b6c5ba;padding-top:10px;color:#2b5541;line-height:1.65;overflow-wrap:anywhere}
+#cmpTopics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#cmpTopics button,.cmp-values summary{min-height:48px;padding:9px 8px;color:#294b3c;font-size:17px;font-weight:700;cursor:pointer}
+#cmpTopics button{border:1px solid #b7c7bb;background:#f6f7f1;border-radius:3px 3px 0 0}
+#cmpTopics button[aria-pressed=true]{background:#235742;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.cmp-topic{background:white;padding:clamp(14px,2vw,24px);border:1px solid #c0ccc4;border-top:3px solid #375f49}
+.cmp-kicker{font-size:14px;color:#526556}.cmp-topic-head h3{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:3px 0 12px}
+.cmp-plots{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}.cmp-plots figure{min-width:0;margin:0}
+.cmp-plots figcaption,.cmp-notes h4{padding:7px 0;border-top:1px solid #bbcabe;font-size:17px;font-weight:700}
+.cmp-plots small{font-weight:400;color:#536255;font-size:14px}.cmp-canvas{height:clamp(255px,32vh,380px);position:relative}
+.cmp-canvas{min-width:0;overflow:hidden}
+.cmp-method{font-size:14px;color:#536055;margin:8px 0;line-height:1.65}
+.cmp-values{margin:10px 0 18px;border-block:1px solid #ccd6ce}.cmp-values summary{line-height:1.65}
+.cmp-scroll{max-width:100%;overflow-x:auto}.cmp-values table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cmp-values th,.cmp-values td{position:static;text-align:right;padding:7px 9px;border-bottom:1px solid #d6dfd9}
+.cmp-values th:first-child{text-align:left}
+.cmp-memo{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #dde4de;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.cmp-memo strong{color:#254334}.cmp-none{font-size:16px;color:#4a5e50}
+#section-tab1 :is(button,label,summary,.cmp-scroll):focus-visible,#checkboxContainer label:focus-within{outline:3px solid #95501c;outline-offset:1px}
+@media(max-width:1000px){.cmp-layout{grid-template-columns:1fr}.cmp-selector{padding:12px}.cmp-selector #checkboxContainer{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
+@media(max-width:650px){.cmp-selector #checkboxContainer{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#checkboxContainer>label{justify-content:center;padding:3px;gap:3px}.cmp-plots{grid-template-columns:minmax(0,1fr)}.cmp-canvas{height:260px}
+#section-tab1[data-many] .cmp-canvas{height:350px}
+#cmpTopics button{font-size:16px;padding:7px 3px}.cmp-memo{gap:7px}}
+@media(max-width:380px){.cmp-selector #checkboxContainer{grid-template-columns:repeat(3,minmax(0,1fr))!important}#cmpTopics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <!-- STEP 8 STYLE END: 핵심 비율 다각화 분석 -->
 
@@ -1205,106 +1063,58 @@
     <main id="mainContent" class="max-w-[1600px] mx-auto p-6 hidden">
         
         <!-- [기존 탭 1] 핵심 비율 다각화 분석 -->
-        <section id="section-tab1" class="space-y-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                <div class="flex flex-col gap-2">
-                    <h2 class="text-xl font-bold text-gray-800 break-keep">비교할 행정동 선택</h2>
-                    <p class="text-sm text-gray-500 break-keep">아래에서 비교하고자 하는 행정동을 선택하세요. 네 가지 전체 카테고리 대시보드에 실시간 반영됩니다.</p>
-                </div>
-                <div id="checkboxContainer" class="flex flex-wrap gap-3 p-4 bg-gray-50 rounded-xl border border-gray-100 mt-4"></div>
-            </div>
+        <section id="section-tab1" aria-labelledby="compareTitle">
+    <header class="cmp-head"><h2 id="compareTitle" tabindex="-1">핵심 비율 비교</h2><p>비교할 동을 고르고 한 주제씩 살펴보세요. 동구 평균은 항상 함께 표시됩니다.</p></header>
+    <div class="cmp-layout"><aside class="cmp-selector">
+      <fieldset><legend>비교할 행정동</legend><p>여러 동을 선택할 수 있습니다.</p><div id="checkboxContainer"></div></fieldset>
+      <p id="cmpSelection" class="cmp-selection" aria-live="polite"></p>
+    </aside><div class="cmp-book">
+      <div id="cmpTopics" role="group" aria-label="분석 주제"><button type="button" data-topic="theme1" aria-controls="compare-theme1" aria-pressed="true">인구·가구</button><button type="button" data-topic="theme2" aria-controls="compare-theme2" aria-pressed="false">주거·환경</button><button type="button" data-topic="theme3" aria-controls="compare-theme3" aria-pressed="false">보건·복지</button><button type="button" data-topic="theme4" aria-controls="compare-theme4" aria-pressed="false">지역경제</button></div>
+      <article id="compare-theme1" class="cmp-topic" aria-labelledby="cmpTitle1">
+          <header class="cmp-topic-head"><span class="cmp-kicker">마을 조사 연구노트 · 01 / 04</span><h3 id="cmpTitle1">마을 인구 및 가구 구조</h3></header>
+          <div class="cmp-plots">
+            <figure><figcaption>핵심 지표 비교 <small>막대차트</small></figcaption><div class="cmp-canvas"><canvas id="barChart_theme1" role="img" aria-label="마을 인구 및 가구 구조 막대차트. 아래 차트 수치표에서 값을 확인할 수 있습니다."></canvas></div></figure>
+            <figure><figcaption>지표별 분포 <small>레이더차트</small></figcaption><div class="cmp-canvas"><canvas id="radarChart_theme1" role="img" aria-label="마을 인구 및 가구 구조 레이더차트. 축의 최댓값은 100입니다."></canvas></div></figure>
+          </div>
+          <p class="cmp-method" id="dynamicFootnote_theme1"></p>
 
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
-                <h3 class="text-lg font-black text-gray-800 flex items-center gap-2 break-keep"><span class="w-3 h-6 bg-emerald-500 rounded-sm inline-block"></span> 1. 마을 인구 및 가구 구조</h3>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[420px] lg:h-[580px] flex flex-col">
-                        <h4 class="font-bold text-gray-700 mb-4 flex items-center gap-2 text-sm break-keep"><i class="fa-solid fa-chart-column text-emerald-500"></i> 핵심 지표 비교</h4>
-                        <div class="flex-grow relative"><canvas id="barChart_theme1"></canvas></div>
-                    </div>
-                    <div class="lg:col-span-5 flex flex-col gap-4 min-h-[420px] lg:h-[580px]">
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[350px] flex flex-col">
-                            <h4 class="font-bold text-gray-700 mb-2 flex items-center gap-2 text-xs break-keep"><i class="fa-solid fa-circle-dot text-indigo-500"></i> 지역 인프라 밸런스 맵</h4>
-                            <div class="flex-grow relative w-full h-full p-2"><canvas id="radarChart_theme1"></canvas></div>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex-grow overflow-y-auto flex flex-col min-h-[150px]">
-                            <h4 class="font-bold text-gray-800 text-xs flex items-center gap-2 mb-3 border-b border-gray-200 pb-2 break-keep"><i class="fa-solid fa-lightbulb text-amber-500"></i> 동별 핵심 지표 Point</h4>
-                            <div id="dynamicInsightContainer_theme1" class="flex flex-col gap-2 text-xs"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pt-2 border-t border-gray-100">
-                    <p id="dynamicFootnote_theme1" class="text-xs text-gray-500 leading-relaxed font-medium break-keep"></p>
-                </div>
-            </div>
+          <details class="cmp-values"><summary>차트 수치표 보기</summary><div class="cmp-scroll" tabindex="0" role="region" aria-label="마을 인구 및 가구 구조 차트 수치표"><table id="cmpValues-theme1" aria-label="마을 인구 및 가구 구조 막대차트 표시값"></table></div></details>
+          <section class="cmp-notes"><h4>동별 핵심 지표 Point</h4><div id="dynamicInsightContainer_theme1"></div></section>
+        </article>
+      <article id="compare-theme2" class="cmp-topic" hidden aria-labelledby="cmpTitle2">
+          <header class="cmp-topic-head"><span class="cmp-kicker">마을 조사 연구노트 · 02 / 04</span><h3 id="cmpTitle2">주거 형태 및 환경 노후도</h3></header>
+          <div class="cmp-plots">
+            <figure><figcaption>핵심 지표 비교 <small>막대차트</small></figcaption><div class="cmp-canvas"><canvas id="barChart_theme2" role="img" aria-label="주거 형태 및 환경 노후도 막대차트. 아래 차트 수치표에서 값을 확인할 수 있습니다."></canvas></div></figure>
+            <figure><figcaption>지표별 분포 <small>레이더차트</small></figcaption><div class="cmp-canvas"><canvas id="radarChart_theme2" role="img" aria-label="주거 형태 및 환경 노후도 레이더차트. 축의 최댓값은 100입니다."></canvas></div></figure>
+          </div>
+          <p class="cmp-method" id="dynamicFootnote_theme2"></p>
 
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
-                <h3 class="text-lg font-black text-gray-800 flex items-center gap-2 break-keep"><span class="w-3 h-6 bg-amber-500 rounded-sm inline-block"></span> 2. 주거 형태 및 환경 노후도</h3>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[420px] lg:h-[580px] flex flex-col">
-                        <h4 class="font-bold text-gray-700 mb-4 flex items-center gap-2 text-sm break-keep"><i class="fa-solid fa-chart-column text-emerald-500"></i> 핵심 지표 비교</h4>
-                        <div class="flex-grow relative"><canvas id="barChart_theme2"></canvas></div>
-                    </div>
-                    <div class="lg:col-span-5 flex flex-col gap-4 min-h-[420px] lg:h-[580px]">
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[350px] flex flex-col">
-                            <h4 class="font-bold text-gray-700 mb-2 flex items-center gap-2 text-xs break-keep"><i class="fa-solid fa-circle-dot text-indigo-500"></i> 지역 인프라 밸런스 맵</h4>
-                            <div class="flex-grow relative w-full h-full p-2"><canvas id="radarChart_theme2"></canvas></div>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex-grow overflow-y-auto flex flex-col min-h-[150px]">
-                            <h4 class="font-bold text-gray-800 text-xs flex items-center gap-2 mb-3 border-b border-gray-200 pb-2 break-keep"><i class="fa-solid fa-lightbulb text-amber-500"></i> 동별 핵심 지표 Point</h4>
-                            <div id="dynamicInsightContainer_theme2" class="flex flex-col gap-2 text-xs"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pt-2 border-t border-gray-100">
-                    <p id="dynamicFootnote_theme2" class="text-xs text-gray-500 leading-relaxed font-medium break-keep"></p>
-                </div>
-            </div>
+          <details class="cmp-values"><summary>차트 수치표 보기</summary><div class="cmp-scroll" tabindex="0" role="region" aria-label="주거 형태 및 환경 노후도 차트 수치표"><table id="cmpValues-theme2" aria-label="주거 형태 및 환경 노후도 막대차트 표시값"></table></div></details>
+          <section class="cmp-notes"><h4>동별 핵심 지표 Point</h4><div id="dynamicInsightContainer_theme2"></div></section>
+        </article>
+      <article id="compare-theme3" class="cmp-topic" hidden aria-labelledby="cmpTitle3">
+          <header class="cmp-topic-head"><span class="cmp-kicker">마을 조사 연구노트 · 03 / 04</span><h3 id="cmpTitle3">보건·복지 필수 수요층</h3></header>
+          <div class="cmp-plots">
+            <figure><figcaption>핵심 지표 비교 <small>막대차트</small></figcaption><div class="cmp-canvas"><canvas id="barChart_theme3" role="img" aria-label="보건·복지 필수 수요층 막대차트. 아래 차트 수치표에서 값을 확인할 수 있습니다."></canvas></div></figure>
+            <figure><figcaption>지표별 분포 <small>레이더차트</small></figcaption><div class="cmp-canvas"><canvas id="radarChart_theme3" role="img" aria-label="보건·복지 필수 수요층 레이더차트. 축의 최댓값은 100입니다."></canvas></div></figure>
+          </div>
+          <p class="cmp-method" id="dynamicFootnote_theme3"></p>
 
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
-                <h3 class="text-lg font-black text-gray-800 flex items-center gap-2 break-keep"><span class="w-3 h-6 bg-purple-500 rounded-sm inline-block"></span> 3. 보건·복지 필수 수요층</h3>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[420px] lg:h-[580px] flex flex-col">
-                        <h4 class="font-bold text-gray-700 mb-4 flex items-center gap-2 text-sm break-keep"><i class="fa-solid fa-chart-column text-emerald-500"></i> 핵심 지표 비교</h4>
-                        <div class="flex-grow relative"><canvas id="barChart_theme3"></canvas></div>
-                    </div>
-                    <div class="lg:col-span-5 flex flex-col gap-4 min-h-[420px] lg:h-[580px]">
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[350px] flex flex-col">
-                            <h4 class="font-bold text-gray-700 mb-2 flex items-center gap-2 text-xs break-keep"><i class="fa-solid fa-circle-dot text-indigo-500"></i> 지역 인프라 밸런스 맵</h4>
-                            <div class="flex-grow relative w-full h-full p-2"><canvas id="radarChart_theme3"></canvas></div>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex-grow overflow-y-auto flex flex-col min-h-[150px]">
-                            <h4 class="font-bold text-gray-800 text-xs flex items-center gap-2 mb-3 border-b border-gray-200 pb-2 break-keep"><i class="fa-solid fa-lightbulb text-amber-500"></i> 동별 핵심 지표 Point</h4>
-                            <div id="dynamicInsightContainer_theme3" class="flex flex-col gap-2 text-xs"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pt-2 border-t border-gray-100">
-                    <p id="dynamicFootnote_theme3" class="text-xs text-gray-500 leading-relaxed font-medium break-keep"></p>
-                </div>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
-                <h3 class="text-lg font-black text-gray-800 flex items-center gap-2 break-keep"><span class="w-3 h-6 bg-indigo-500 rounded-sm inline-block"></span> 4. 지역 경제 및 활력 지표</h3>
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[420px] lg:h-[580px] flex flex-col">
-                        <h4 class="font-bold text-gray-700 mb-4 flex items-center gap-2 text-sm break-keep"><i class="fa-solid fa-chart-column text-emerald-500"></i> 핵심 지표 비교</h4>
-                        <div class="flex-grow relative"><canvas id="barChart_theme4"></canvas></div>
-                    </div>
-                    <div class="lg:col-span-5 flex flex-col gap-4 min-h-[420px] lg:h-[580px]">
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[350px] flex flex-col">
-                            <h4 class="font-bold text-gray-700 mb-2 flex items-center gap-2 text-xs break-keep"><i class="fa-solid fa-circle-dot text-indigo-500"></i> 지역 인프라 밸런스 맵</h4>
-                            <div class="flex-grow relative w-full h-full p-2"><canvas id="radarChart_theme4"></canvas></div>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex-grow overflow-y-auto flex flex-col min-h-[150px]">
-                            <h4 class="font-bold text-gray-800 text-xs flex items-center gap-2 mb-3 border-b border-gray-200 pb-2 break-keep"><i class="fa-solid fa-lightbulb text-amber-500"></i> 동별 핵심 지표 Point</h4>
-                            <div id="dynamicInsightContainer_theme4" class="flex flex-col gap-2 text-xs"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pt-2 border-t border-gray-100">
-                    <p id="dynamicFootnote_theme4" class="text-xs text-gray-500 leading-relaxed font-medium break-keep"></p>
-                </div>
-            </div>
+          <details class="cmp-values"><summary>차트 수치표 보기</summary><div class="cmp-scroll" tabindex="0" role="region" aria-label="보건·복지 필수 수요층 차트 수치표"><table id="cmpValues-theme3" aria-label="보건·복지 필수 수요층 막대차트 표시값"></table></div></details>
+          <section class="cmp-notes"><h4>동별 핵심 지표 Point</h4><div id="dynamicInsightContainer_theme3"></div></section>
+        </article>
+      <article id="compare-theme4" class="cmp-topic" hidden aria-labelledby="cmpTitle4">
+          <header class="cmp-topic-head"><span class="cmp-kicker">마을 조사 연구노트 · 04 / 04</span><h3 id="cmpTitle4">지역 경제 및 활력 지표</h3></header>
+          <div class="cmp-plots">
+            <figure><figcaption>핵심 지표 비교 <small>막대차트</small></figcaption><div class="cmp-canvas"><canvas id="barChart_theme4" role="img" aria-label="지역 경제 및 활력 지표 막대차트. 아래 차트 수치표에서 값을 확인할 수 있습니다."></canvas></div></figure>
+            <figure><figcaption>지표별 분포 <small>레이더차트</small></figcaption><div class="cmp-canvas"><canvas id="radarChart_theme4" role="img" aria-label="지역 경제 및 활력 지표 레이더차트. 축의 최댓값은 100입니다."></canvas></div></figure>
+          </div>
+          <p class="cmp-method" id="dynamicFootnote_theme4"></p>
+          <p class="cmp-method">세대당 인구는 기존 차트의 비교 기준에 따라 20배로 환산합니다. 레이더 축은 100까지만 표시하므로 큰 값은 막대차트나 수치표에서 확인하세요.</p>
+          <details class="cmp-values"><summary>차트 수치표 보기</summary><div class="cmp-scroll" tabindex="0" role="region" aria-label="지역 경제 및 활력 지표 차트 수치표"><table id="cmpValues-theme4" aria-label="지역 경제 및 활력 지표 막대차트 표시값"></table></div></details>
+          <section class="cmp-notes"><h4>동별 핵심 지표 Point</h4><div id="dynamicInsightContainer_theme4"></div></section>
+        </article>
+    </div></div>
         </section>
 
         <!-- [기존 탭 2] 마을 리포트 및 의제 분석 -->
@@ -1400,7 +1210,7 @@
     <section class="atlas-reading" aria-labelledby="atlasStatsTitle">
       <h3 id="atlasStatsTitle" tabindex="-1" aria-live="polite">동구 전체 지표</h3>
       <p>일람표와 같은 값입니다. 항목마다 단위와 기준시점이 다릅니다.</p>
-      <div class="atlas-tools"><button type="button" id="atlasDongBack">행정동 다시 선택</button><button type="button" id="atlasReport" hidden>이 동의 리포트·의제</button></div>
+      <div class="atlas-tools"><button type="button" id="atlasDongBack">행정동 다시 선택</button><button type="button" id="atlasCompare" hidden>이 동을 비교에 추가</button><button type="button" id="atlasReport" hidden>이 동의 리포트·의제</button></div>
       <div id="detailMapSummary"></div>
     </section>
   </div>
@@ -3562,14 +3372,7 @@
 
     // 기존 탭 1 차트 크기 조정 유지
     if (tabId === 'tab1') {
-        Object.keys(chartInstances).forEach(themeKey => {
-            if (chartInstances[themeKey].bar) {
-                chartInstances[themeKey].bar.resize();
-            }
-            if (chartInstances[themeKey].radar) {
-                chartInstances[themeKey].radar.resize();
-            }
-        });
+        requestAnimationFrame(resizeCompareTopic);
     }
 
     // STEP 2 MAP HOOK START
@@ -4552,6 +4355,9 @@
 
         function initApp() {
             renderUIElements();
+            document.getElementById('cmpTopics').addEventListener('click',event=>{
+                const button=event.target.closest('button[data-topic]');if(button)showCompareTopic(button.dataset.topic);
+            });
             renderTable();
             window.portalAtlas.init();
             initCharts();
@@ -4685,10 +4491,7 @@ function updateAgendaReport(dong) {
             DONG_ORDER.forEach(dong => {
                 if(dongData[dong]) {
                     cbContainer.innerHTML += `
-                        <label class="flex items-center space-x-2 cursor-pointer hover:bg-white px-3 py-1.5 rounded-lg border border-transparent hover:border-emerald-200 transition shadow-sm bg-white break-keep">
-                            <input type="checkbox" value="${dong}" class="dong-checkbox w-4 h-4 text-emerald-600 rounded">
-                            <span class="text-gray-700 font-bold text-sm">${dong}</span>
-                        </label>
+                        <label><input type="checkbox" value="${dong}" class="dong-checkbox"><span>${dong}</span></label>
                     `;
                     selContainer.options.add(new Option(dong, dong));
                 }
@@ -4789,7 +4592,10 @@ function updateAgendaReport(dong) {
                 chartInstances[themeKey].bar = new Chart(document.getElementById(`barChart_${themeKey}`).getContext('2d'), { 
                     type: 'bar', 
                     data: { labels: [], datasets: [] }, 
-                    options: { responsive: true, maintainAspectRatio: false } 
+                    options: { responsive: true, maintainAspectRatio: false,
+                        plugins: {legend:{labels:{boxWidth:14,font:{size:13}}}},
+                        scales: {x:{ticks:{font:{size:12}}},y:{ticks:{font:{size:12}}}}
+                    }
                 });
                 
                 chartInstances[themeKey].radar = new Chart(document.getElementById(`radarChart_${themeKey}`).getContext('2d'), { 
@@ -4805,11 +4611,11 @@ function updateAgendaReport(dong) {
                             grid: { color: 'rgba(71, 85, 105, 0.15)', lineWidth: 1 },
                             angleLines: { color: 'rgba(71, 85, 105, 0.20)', lineWidth: 1 },
                             // 💡 글씨를 10 -> 11로 키우고 굵기 강화
-                            pointLabels: { font: { size: 11, weight: '800' }, color: '#1e293b' } 
+                            pointLabels: { font: { size: 13, weight: '700' }, color: '#1e293b' }
                         } 
                     },
                     plugins: {
-                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 10, font: { weight: 'bold', size: 10 } } },
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 10, font: { weight: 'bold', size: 13 } } },
                         tooltip: {
                             backgroundColor: 'rgba(15, 23, 42, 0.9)',
                             padding: 10,
@@ -4864,7 +4670,45 @@ function updateAgendaReport(dong) {
             updateAgendaReport(dong);
         }
 
+        let compareTopic = 'theme1';
+        function resizeCompareTopic() {
+            const panel=document.getElementById('compare-'+compareTopic);
+            if (!panel.getClientRects().length) return;
+            for(const chart of Object.values(chartInstances[compareTopic])) chart?.resize();
+        }
+        function showCompareTopic(key) {
+            if (!Object.hasOwn(chartInstances,key)) return;
+            compareTopic=key;
+            document.querySelectorAll('#cmpTopics button').forEach(button=>{
+                const active=button.dataset.topic===key;
+                button.setAttribute('aria-pressed',String(active));
+                document.getElementById('compare-'+button.dataset.topic).hidden=!active;
+            });
+            requestAnimationFrame(resizeCompareTopic);
+        }
+        function openDongComparison(dong) {
+            const box=Array.from(document.querySelectorAll('#checkboxContainer input')).find(input=>input.value===dong);
+            if(!box)return;
+            if(!box.checked){box.checked=true;box.dispatchEvent(new Event('change',{bubbles:true}));}
+            switchMainTab('tab1');
+            document.getElementById('compareTitle').focus({preventScroll:true});
+        }
+        function renderCompareValues(key) {
+            const data=chartInstances[key].bar.data,table=document.getElementById('cmpValues-'+key);
+            table.replaceChildren();
+            const head=table.createTHead().insertRow();
+            for(const text of ['행정동',...data.labels]){const th=document.createElement('th');th.scope='col';th.textContent=text;head.append(th)}
+            const body=table.createTBody();
+            for(const series of data.datasets){
+                const tr=body.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=series.label;tr.append(th);
+                for(const value of series.data)tr.insertCell().textContent=value??'-';
+            }
+        }
         function updateChartsAndTable() {
+            document.getElementById('section-tab1').toggleAttribute('data-many',checkedOrder.length>6);
+            document.getElementById('cmpSelection').textContent=checkedOrder.length
+                ? '선택 '+checkedOrder.length+'개 동 · '+checkedOrder.join(', ')
+                : '선택한 동이 없습니다. 동구 평균만 표시합니다.';
             const themesList = ['theme1', 'theme2', 'theme3', 'theme4'];
             
             const footnotes = {
@@ -4931,24 +4775,18 @@ function updateAgendaReport(dong) {
                 
                 chartInstances[themeKey].radar.data.datasets = radarDs; 
                 chartInstances[themeKey].radar.update();
+                renderCompareValues(themeKey);
 
                 document.getElementById(`dynamicFootnote_${themeKey}`).innerText = footnotes[themeKey];
 
                 const insightContainer = document.getElementById(`dynamicInsightContainer_${themeKey}`);
                 if (checkedOrder.length === 0) {
-                    insightContainer.innerHTML = '<span class="text-gray-400 text-xs break-keep">비교할 행정동을 선택하시면 해당 지역의 특이사항이 체크한 순서대로 요약되어 나타납니다.</span>';
+                    insightContainer.innerHTML = '<span class="cmp-none">비교할 행정동을 선택하시면 해당 지역의 특이사항이 체크한 순서대로 요약되어 나타납니다.</span>';
                 } else {
                     let htmlBoxes = '';
                     checkedOrder.forEach((dong, idx) => {
-                        const col = colors[idx % colors.length];
                         const insightText = regionInsights[themeKey][dong] || "해당 테마의 특이사항을 분석 중입니다.";
-                        
-                        htmlBoxes += `
-                            <div class="p-2.5 rounded-lg border bg-white flex items-start gap-2.5" style="border-left: 3.5px solid ${col}; border-color: #f1f5f9; border-left-color: ${col}; shadow-sm">
-                                <span class="font-black whitespace-nowrap px-1.5 py-0.5 rounded text-white text-[10px]" style="background-color: ${col};">${dong}</span>
-                                <p class="text-gray-700 font-semibold leading-relaxed text-[11px] break-keep">${insightText}</p>
-                            </div>
-                        `;
+                        htmlBoxes += `<div class="cmp-memo"><strong>${dong}</strong> <p>${insightText}</p></div>`;
                     });
                     insightContainer.innerHTML = htmlBoxes;
                 }
@@ -5070,7 +4908,7 @@ window.portalAtlas = (() => {
         const th=node('th',f.title);th.scope='row';th.append(node('small',f.date));tr.append(th,node('td',val(name,f)),node('td',val('동구 평균',f)));
       });
     });
-    root.replaceChildren(frag);el('atlasReport').hidden=!selected;
+    root.replaceChildren(frag);el('atlasReport').hidden=!selected;el('atlasCompare').hidden=!selected;
   }
   function select(name,{focus=false,coord=null}={}) {
     if(name&&!DONG_ORDER.includes(name))return;
@@ -5196,6 +5034,7 @@ window.portalAtlas = (() => {
     search.addEventListener('input',()=>{if(!search.value||DONG_ORDER.includes(search.value))restore()});
     selectDong.addEventListener('change',restore);
     el('atlasDongBack').onclick=()=>el('detailMapDongSelect').focus();
+    el('atlasCompare').onclick=()=>openDongComparison(selected);
     el('atlasReport').onclick=()=>{if(!selected)return;const r=el('reportSelect');r.value=selected;r.dispatchEvent(new Event('change'));switchMainTab('tab2');r.focus()};
     el('atlasReset').onclick=()=>{fullOptions();resetView()};
     sync=initDetailTableSync(name=>{fullOptions();switchView('map');select(name,{focus:true})});
