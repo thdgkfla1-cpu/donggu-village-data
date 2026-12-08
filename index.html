@@ -1254,16 +1254,25 @@
     --shell-warm: #83462e;
     --shell-width: 1120px;
 }
-#introScreen { min-height: 100vh; background: var(--shell-paper); color: var(--shell-ink); }
+#introScreen {
+    --entry-sky: #f3f9f6;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    color: var(--shell-ink);
+    background: var(--entry-sky) url("./bg-home-a.png") center / cover no-repeat;
+}
+#introScreen:not(.hidden) { display: grid; grid-template-rows: auto 1fr; }
 .portal-shell-width { max-width: var(--shell-width); width: 100%; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
-.portal-mast { background: var(--shell-accent); color: white; }
+.portal-mast { color: var(--shell-accent); text-align: center; }
 .portal-brand { margin: 0; padding-block: 14px; font-size: clamp(16px, 2vw, 20px); font-weight: 700; line-height: 1.5; word-break: keep-all; }
-.entry-content { padding-block: clamp(16px, 3vw, 34px) 32px; }
-.entry-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(16px, 3vw, 40px); padding: 16px 0; border-top: 4px double var(--shell-accent); border-bottom: 1px solid var(--shell-rule); }
+.portal-shell-width.entry-content { align-self: center; max-width: 48rem; padding-block: 1.5rem clamp(3rem, 8vh, 6rem); }
+.portal-mast .portal-brand { margin-inline: auto; }
+.entry-cover { text-align: center; }
 .entry-cover h1 { font-size: clamp(32px, 4.5vw, 60px); line-height: 1.22; letter-spacing: -.045em; font-weight: 800; color: var(--shell-accent); }
 .entry-cover p { margin-top: 12px; font-size: 17px; line-height: 1.65; word-break: keep-all; }
-.entry-cover img { display: block; width: 100%; height: auto; border: 1px solid var(--shell-rule); }
-.entry-services { padding-top: 20px; }
+.entry-services { padding-top: clamp(20px, 4vh, 36px); }
 .entry-services h2 { font-weight: 700; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.45; margin-bottom: 12px; }
 .entry-service { --entry-mark: var(--shell-accent); display: grid; width: 100%; grid-template-columns: 3.3em minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 15px 20px; margin-top: 10px; border: 1px solid var(--shell-rule); border-inline-start: 5px solid var(--entry-mark); background: white; color: var(--shell-ink); text-align: left; cursor: pointer; word-break: keep-all; }
 .entry-service[data-service="complaint"] { --entry-mark: var(--shell-warm); }
@@ -1284,9 +1293,25 @@
 .portal-header .portal-nav button:hover { background: #e8efe8; }
 .portal-header .portal-nav .active { color: white; background: var(--shell-accent); text-decoration: underline; text-underline-offset: .28em; }
 .entry-service:focus-visible, .portal-header button:focus-visible { outline: 3px solid #8b481f; outline-offset: 2px; }
+/* 세로 화면에서는 원본의 위·아래 풍경을 나눠 배치해 양옆 인물이 잘리지 않게 한다. */
+@media (max-aspect-ratio: 6/5) {
+    #introScreen { background: var(--entry-sky); }
+    #introScreen::before, #introScreen::after {
+        content: ""; position: absolute; inset-inline: 0; z-index: -1; pointer-events: none;
+        background-image: url("./bg-home-a.png"); background-repeat: no-repeat; background-size: 100% auto;
+    }
+    #introScreen::before {
+        top: 0; height: 27vw; background-position: center top;
+        mask-image: linear-gradient(to bottom, black 68%, transparent);
+    }
+    #introScreen::after {
+        bottom: 0; height: 31vw; background-position: center bottom;
+        mask-image: linear-gradient(to top, black 72%, transparent);
+    }
+    .portal-mast .portal-brand { max-width: 73%; padding-inline: 0; }
+    .portal-shell-width.entry-content { padding-bottom: max(4.5rem, 14vw); }
+}
 @media (max-width: 650px) {
-    .entry-cover { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .entry-cover img { display: none; }
     .entry-cover p { font-size: 16px; }
     .entry-service { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px; }
     .entry-no { grid-column: 1 / -1; font-size: 15px; }
@@ -1438,7 +1463,6 @@
                     <h1>데이터로 만나는<br>우리 동네</h1>
                     <p>동구 13개 행정동의 통계와 마을의제,<br>동구의회 회의록에 담긴 지역 현안을 살펴보세요.</p>
                 </div>
-                <img src="./bg-home-a.png" width="1672" height="941" alt="">
             </div>
             <section class="entry-services" aria-labelledby="service-heading">
                 <h2 id="service-heading">어떤 기록을 보시겠어요?</h2>
