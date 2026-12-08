@@ -216,102 +216,15 @@
 
 <!-- STEP 2 MAP SCRIPT START -->
 <script>
-    let portalDetailMap = null;
     let portalMapAuthFailed = false;
-
     function setDetailMapStatus(message) {
-        const status = document.getElementById('detailMapStatus');
-        if (status) status.textContent = message;
+        const status=document.getElementById('detailMapStatus');
+        if(status && !window.portalAtlas) status.textContent=message;
     }
-
-    // NAVER 지도 인증 실패 시 지도 영역에만 안내
-    window.navermap_authFailure = function () {
-        portalMapAuthFailed = true;
-        setDetailMapStatus(
-            '지도 인증에 실패했습니다. Client ID와 등록한 Web 서비스 URL을 확인해주세요.'
-        );
+    function initDetailMap(){ window.portalAtlas?.refresh(); }
+    window.navermap_authFailure = function(){
+        portalMapAuthFailed=true; window.portalAtlas?.authError();
     };
-
-    function initDetailMap() {
-        const mapElement = document.getElementById('detailMap');
-
-        // 지도 영역이 없거나 숨겨져 있으면 초기화하지 않음
-        if (!mapElement ||
-            mapElement.clientWidth === 0 ||
-            mapElement.clientHeight === 0) {
-            return;
-        }
-
-        if (portalMapAuthFailed) {
-            setDetailMapStatus(
-                '지도 인증에 실패했습니다. Client ID와 등록한 Web 서비스 URL을 확인해주세요.'
-            );
-            return;
-        }
-
-        if (!window.naver ||
-            !window.naver.maps ||
-            typeof window.naver.maps.Map !== 'function') {
-            setDetailMapStatus(
-                '지도 API를 사용할 수 없습니다. 로딩이 끝나도 표시되지 않으면 연결 설정을 확인해주세요.'
-            );
-            return;
-        }
-
-        try {
-            if (!portalDetailMap) {
-                portalDetailMap = new naver.maps.Map(mapElement, {
-                    // 테스트 화면의 시작 위치: 광주 동구 도심 부근
-                    center: new naver.maps.LatLng(35.146, 126.923),
-                    zoom: 13,
-                    zoomControl: false,
-                    draggable: false,
-                    scrollWheel: false,
-                    pinchZoom: false,
-                    keyboardShortcuts: false,
-                    disableDoubleClickZoom: true,
-                    disableDoubleTapZoom: true,
-                    disableTwoFingerTapZoom: true
-                });
-            } else {
-                // 다른 탭에서 돌아왔을 때 지도 크기 재조정
-                const previousCenter = portalDetailMap.getCenter();
-
-                portalDetailMap.setSize(
-                    new naver.maps.Size(
-                        mapElement.clientWidth,
-                        mapElement.clientHeight
-                    )
-                );
-
-                portalDetailMap.setCenter(previousCenter);
-            }
-
-                        if (!portalMapAuthFailed) {
-                setDetailMapStatus(
-                    '지도 객체가 준비되었습니다. 배경지도 표시와 이동·확대를 확인해주세요.'
-                );
-
-                // STEP 4 BOUNDARY HOOK START
-                if (typeof ensureDongBoundaries === 'function') {
-                    ensureDongBoundaries();
-                }
-                // STEP 4 BOUNDARY HOOK END
-            }
-        } catch (error) {
-            setDetailMapStatus(
-                '지도 초기화 중 오류가 발생했습니다. 기존 표와 다른 탭은 계속 사용할 수 있습니다.'
-            );
-            console.warn('세부 지표 지도 초기화 실패');
-        }
-    }
-
-    // 창 크기가 바뀌면 보이는 지도만 크기 재조정
-    window.addEventListener('resize', function () {
-        if (portalDetailMap) {
-            window.requestAnimationFrame(initDetailMap);
-        }
-    });
 </script>
 
 <script
@@ -322,173 +235,29 @@
 </script>
 <!-- STEP 2 MAP SCRIPT END -->
 
-    <!-- STEP 3 GIS STYLE START -->
-<style id="portal-gis-style">
-    /* 세부 지표 탭의 지도 영역에만 적용 */
-    #section-tab3 .portal-gis {
-        margin-bottom: 24px;
-        background: var(--portal-surface, #ffffff);
-        border: 1px solid var(--portal-border, #dce4ec);
-        border-radius: 14px;
-        box-shadow: var(
-            --portal-shadow,
-            0 2px 8px rgba(15, 23, 42, 0.04)
-        );
-        overflow: hidden;
-    }
-
-    #section-tab3 .portal-gis-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        padding: 16px 20px;
-        border-bottom: 1px solid #dce4ec;
-    }
-
-    #section-tab3 .portal-gis-title {
-        margin: 0;
-        color: #1e293b;
-        font-size: 18px;
-        font-weight: 700;
-        line-height: 1.5;
-    }
-
-    #section-tab3 .portal-gis-badge {
-        padding: 5px 9px;
-        border: 1px solid #a7f3d0;
-        border-radius: 6px;
-        background: #ecfdf5;
-        color: #047857;
-        font-size: 12px;
-        font-weight: 700;
-        white-space: nowrap;
-    }
-
-    #section-tab3 .portal-gis-layout {
-        display: grid;
-        grid-template-columns: 260px minmax(0, 1fr);
-    }
-
-    #section-tab3 .portal-gis-sidebar {
-        min-width: 0;
-        padding: 18px;
-        background: #f8fafc;
-        border-right: 1px solid #dce4ec;
-    }
-
-    #section-tab3 .portal-gis-filter-title {
-        margin: 0 0 4px;
-        color: #334155;
-        font-size: 14px;
-        font-weight: 700;
-    }
-
-    #section-tab3 .portal-gis-note {
-        margin: 0;
-        color: #64748b;
-        font-size: 12px;
-        line-height: 1.6;
-        word-break: keep-all;
-        overflow-wrap: break-word;
-    }
-
-    #section-tab3 .portal-gis-field {
-        margin-top: 15px;
-    }
-
-    #section-tab3 .portal-gis-label {
-        display: block;
-        margin-bottom: 6px;
-        color: #334155;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    #section-tab3 .portal-gis-control {
-        box-sizing: border-box;
-        width: 100%;
-        min-width: 0;
-        min-height: 42px;
-        padding: 9px 10px;
-        border: 1px solid #cbd5e1;
-        border-radius: 8px;
-        background: #ffffff;
-        color: #334155;
-        font-family: inherit;
-        font-size: 13px;
-        line-height: 1.5;
-        box-shadow: none;
-    }
-
-    #section-tab3 .portal-gis-control:disabled {
-        background: #f1f5f9;
-        color: #64748b;
-        cursor: not-allowed;
-        opacity: 1;
-    }
-
-    #section-tab3 .portal-gis-control::placeholder {
-        color: #64748b;
-        opacity: 1;
-    }
-
-    #section-tab3 .portal-gis-info {
-        margin-top: 18px;
-        padding-top: 15px;
-        border-top: 1px solid #dce4ec;
-    }
-
-    #section-tab3 .portal-gis-info-title {
-        margin: 0 0 7px;
-        color: #334155;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    #section-tab3 .portal-gis-map-wrap {
-        min-width: 0;
-        position: relative;
-        background: #f1f5f9;
-    }
-
-    #section-tab3 #detailMap {
-        position: relative;
-        z-index: 0;
-        width: 100%;
-        height: 520px;
-        background: #f1f5f9;
-    }
-
-    #section-tab3 .portal-gis-status {
-        margin: 0;
-        padding: 11px 20px;
-        border-top: 1px solid #dce4ec;
-        background: #ffffff;
-        color: #64748b;
-        font-size: 12px;
-        line-height: 1.6;
-        overflow-wrap: break-word;
-    }
-
-    /* 좁은 화면에서는 필터 다음에 지도 배치 */
-    @media (max-width: 1023px) {
-        #section-tab3 .portal-gis-layout {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        #section-tab3 .portal-gis-sidebar {
-            border-right: 0;
-            border-bottom: 1px solid #dce4ec;
-        }
-
-        #section-tab3 #detailMap {
-            height: 360px;
-        }
-    }
+    <style id="portal-gis-style">
+#section-tab3 [hidden]{display:none!important}
+.atlas-head,.atlas-tools,.atlas-switch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.atlas-head{margin-bottom:16px}.atlas-head h2{font-size:clamp(22px,3vw,30px);color:#204b40;font-weight:800}
+.atlas-head p,.atlas-reading>p,#detailMapStatus,.atlas-source{color:#4b5955;font-size:15px;line-height:1.6}
+.atlas-switch{justify-content:start;gap:4px}.atlas-switch button,.atlas-tools button,.atlas-tools a{padding:8px 14px;min-height:46px;border:1px solid #9baea5;border-radius:4px;background:white;color:#214739;display:inline-flex;align-items:center}
+.atlas-switch [aria-pressed=true]{background:#21584a;color:white;text-decoration:underline;text-underline-offset:4px}
+.atlas-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px;align-items:start}
+.atlas-mapcol,.atlas-reading,#atlasTablePanel{min-width:0;background:white;border:1px solid #c6d0c8;padding:clamp(12px,2vw,24px)}
+.atlas-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.atlas-controls label,.atlas-group-label{font-size:16px;font-weight:700;min-width:0}
+.atlas-controls select,.atlas-controls input,.atlas-group-label select{display:block;margin-top:3px;border:1px solid #93a39b;background:white;font:inherit;font-weight:400;min-height:46px;width:100%;min-width:0;border-radius:3px;padding:6px 9px}
+.atlas-tools{margin:10px 0}.atlas-tools a{border:0;text-decoration:underline}.atlas-canvas{height:clamp(330px,47vh,510px);position:relative;background:#edf3ee;border:1px solid #bdcdc4}
+#detailMap,#atlasBoundaryMap{position:absolute;inset:0}#atlasBoundaryMap{background:#f3f7f4}#atlasBoundaryMap svg{width:100%;height:100%;display:block}
+.atlas-name{display:block;white-space:nowrap;color:#1f342c;font:bold 12px sans-serif;text-shadow:-1px -1px white,1px 1px white,-1px 1px white,1px -1px white}
+#detailMapLegend{margin:8px 0;border-block:1px solid #ccd7cf;padding:8px 0}#detailMapLegend ul{display:flex;gap:4px 12px;flex-wrap:wrap}#detailMapLegend li{display:flex;align-items:center;gap:4px;font-size:14px}#detailMapLegend i{width:15px;height:12px;border:1px solid #82978b}
+.atlas-source a{text-decoration:underline}.atlas-reading h3{font-size:23px;font-weight:800;color:#255346;scroll-margin-top:9rem}
+.atlas-reading h4{font-size:17px;color:#285b49;font-weight:700;background:#edf4ed;padding:7px 10px;margin-top:14px;border-top:1px solid #a5b8ab}
+.atlas-reading table{width:100%;font-size:16px;line-height:1.5;border-collapse:collapse}.atlas-reading table :is(td,th){position:static;white-space:normal;text-align:right;padding:6px 5px;border-bottom:1px solid #dbe2dd}.atlas-reading table th:first-child{text-align:left}.atlas-reading tbody td:first-of-type{font-weight:700}.atlas-reading small{display:block;font-size:13px;font-weight:400;color:#52635a}
+.atlas-group-label{display:inline-flex;align-items:center;gap:10px;margin-bottom:10px}.atlas-group-label select{width:auto}
+#section-tab3 :is(button,a,select,input):focus-visible{outline:3px solid #99511c;outline-offset:2px}
+@media(max-width:900px){.atlas-grid{grid-template-columns:minmax(0,1fr)}.atlas-canvas{height:clamp(240px,40svh,350px)}.atlas-reading h3{scroll-margin-top:2rem}}
+@media(max-width:450px){.atlas-switch{width:100%}.atlas-switch button{flex:1;padding:8px 4px}.atlas-controls{gap:8px}.atlas-controls select,.atlas-controls input{padding:5px}.atlas-tools a{padding-inline:4px}}
 </style>
-<!-- STEP 3 GIS STYLE END -->
     <!-- STEP 7 TABLE STYLE START -->
 <style id="portal-table-map-style">
     /* 선택한 행 전체와 고정된 동 이름 셀을 함께 강조 */
@@ -534,35 +303,7 @@
     }
 </style>
 <!-- STEP 7 TABLE STYLE END -->
-    <!-- MAP VIEW FIX STYLE START -->
-<style id="portal-map-view-fix">
-    /* 지도 바깥 영역은 왼쪽 필터 높이에 맞춰 늘어납니다. */
-    #section-tab3 .portal-gis-layout {
-        align-items: stretch;
-    }
 
-    #section-tab3 .portal-gis-map-wrap {
-        position: relative;
-        min-height: 520px;
-    }
-
-    /* 고정된 520px 대신 바깥 영역을 전부 채웁니다. */
-    #section-tab3 #detailMap {
-        position: absolute;
-        inset: 0;
-        width: 100% !important;
-        height: 100% !important;
-    }
-
-    /* 모바일·태블릿은 필터 아래에 적정 높이로 표시합니다. */
-    @media (max-width: 1023px) {
-        #section-tab3 .portal-gis-map-wrap {
-            height: 360px;
-            min-height: 360px;
-        }
-    }
-</style>
-<!-- MAP VIEW FIX STYLE END -->
 
     <!-- STEP 8 STYLE START: 핵심 비율 다각화 분석 -->
 <style id="portal-analysis-style">
@@ -1290,7 +1031,7 @@
 .portal-updated { margin-block: 2px 8px; color: var(--shell-detail); font-size: 14px; line-height: 1.55; }
 .portal-nav { display: flex; flex-wrap: wrap; gap: 4px; }
 .portal-header .portal-nav button { min-width: 0; border: 1px solid var(--shell-rule); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--shell-paper); color: var(--shell-ink); }
-.portal-header .portal-nav button:hover { background: #e8efe8; }
+.portal-header .portal-nav button:not(.active):hover { background: #e8efe8; }
 .portal-header .portal-nav .active { color: white; background: var(--shell-accent); text-decoration: underline; text-underline-offset: .28em; }
 .entry-service:focus-visible, .portal-header button:focus-visible { outline: 3px solid #8b481f; outline-offset: 2px; }
 /* 세로 화면에서는 원본의 위·아래 풍경을 나눠 배치해 양옆 인물이 잘리지 않게 한다. */
@@ -1325,27 +1066,6 @@
 
 <!-- STEP 12 STYLE START: 반응형 보완 -->
 <style id="portal-responsive-style">
-    /* 지도 필터 접기/펼치기 */
-    #section-tab3 .portal-filter-toggle {
-        min-height: 44px;
-        padding: 10px 0;
-        color: #334155;
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 1.6;
-        cursor: pointer;
-    }
-
-    #section-tab3 .portal-filter-toggle:focus-visible {
-        outline: 2px solid #2563eb;
-        outline-offset: 3px;
-        border-radius: 6px;
-    }
-
-    #section-tab3 #detailMapFilters[open] > summary {
-        margin-bottom: 8px;
-    }
-
     /* 표와 탭이 페이지 전체 너비를 밀어내지 않도록 */
     #mainContent,
     #mainContent > section,
@@ -1383,18 +1103,6 @@
         overflow-wrap: anywhere;
     }
 
-    @media (max-width: 1023px) {
-        #section-tab3 .portal-gis-sidebar {
-            padding: 12px 16px;
-        }
-
-        /* 기존 지도 크기 보완 CSS보다 뒤에서 적용 */
-        #section-tab3 .portal-gis-map-wrap {
-            height: clamp(280px, 45vh, 360px);
-            min-height: 280px;
-        }
-    }
-
     @media (max-width: 767px) {
         #mainContent {
             padding: 12px;
@@ -1404,14 +1112,7 @@
             padding: 14px;
         }
 
-        #section-tab3 .portal-gis-header {
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        /* 작은 화면에서도 입력 글자를 충분히 확보 */
-        #mainContent select,
-        #section-tab3 .portal-gis-control {
+        #mainContent select {
             font-size: 16px;
         }
 
@@ -1657,123 +1358,27 @@
 
         <!-- [기존 탭 3] 세부 지표 일람표 -->
         <section id="section-tab3" class="hidden">
-            <!-- STEP 3 GIS PANEL START -->
-<div class="portal-gis">
-
-    <div class="portal-gis-header">
-        <h2 class="portal-gis-title">
-            <i
-                class="fa-solid fa-map-location-dot"
-                aria-hidden="true"
-                style="color:#047857; margin-right:6px;">
-            </i>
-            동구 마을지표 지도
-        </h2>
-
-        <span class="portal-gis-badge">
-            동구 13개 행정동
-        </span>
-    </div>
-
-    <div class="portal-gis-layout">
-
-        <!-- 좌측: 필터와 지역 정보 -->
-        <details id="detailMapFilters" class="portal-gis-sidebar" aria-label="지도 탐색 조건" open>
-           <summary class="portal-filter-toggle">탐색 조건 · 펼치기/접기</summary>
-            <p class="portal-gis-note">
-                행정동과 표시 지표를 선택하세요. 지표를 바꾸면 지도 색상과 범례가 함께 변경됩니다.
-            </p>
-
-            <div class="portal-gis-field">
-                <label
-                    for="detailMapSearch"
-                    class="portal-gis-label">
-                    지역 검색
-                </label>
-
-                <input
-                    id="detailMapSearch"
-                    type="search"
-                    class="portal-gis-control"
-                    placeholder="행정동 검색 준비 중"
-                    disabled>
-            </div>
-
-            <div class="portal-gis-field">
-                <label
-                    for="detailMapDongSelect"
-                    class="portal-gis-label">
-                    행정동 선택
-                </label>
-
-                <select
-                    id="detailMapDongSelect"
-                    class="portal-gis-control"
-                    disabled>
-                    <option value="">동구 전체</option>
-                </select>
-            </div>
-
-            <div class="portal-gis-field">
-                <label
-                    for="detailMapMetricSelect"
-                    class="portal-gis-label">
-                    표시 지표
-                </label>
-
-                <select
-                    id="detailMapMetricSelect"
-                    class="portal-gis-control"
-                    disabled>
-                    <option value="eldPop">고령인구 수(명)</option>
-                </select>
-            </div>
-
-            <div class="portal-gis-info">
-                <h3 class="portal-gis-info-title">범례</h3>
-
-                <div id="detailMapLegend">
-                    <p class="portal-gis-note">
-                        지표별 색상 범례는 준비 중입니다.
-                    </p>
-                </div>
-            </div>
-
-            <div class="portal-gis-info">
-                <h3 class="portal-gis-info-title">선택 지역 요약</h3>
-
-                <div id="detailMapSummary">
-                    <p class="portal-gis-note">
-                        선택된 행정동이 없습니다.
-                    </p>
-                </div>
-            </div>
-
-        </details>
-
-        <!-- 우측: STEP 2의 지도 id 유지 -->
-        <div class="portal-gis-map-wrap">
-            <div
-                id="detailMap"
-                aria-label="광주 동구 기본 지도">
-            </div>
-        </div>
-
-    </div>
-
-    <!-- STEP 2의 상태 안내 id 유지 -->
-    <p
-        id="detailMapStatus"
-        class="portal-gis-status"
-        role="status"
-        aria-live="polite">
-        지도 연결을 준비하고 있습니다.
-    </p>
-
+            <div class="atlas-head">
+  <div><h2>우리동네 지도·통계</h2><p>한 동의 기록을 살펴보거나, 13개 동의 지표를 나란히 비교하세요.</p></div>
+  <div class="atlas-switch" role="group" aria-label="통계 보기 방식">
+    <button type="button" id="atlasMapMode" aria-controls="atlasMapPanel" aria-pressed="true">지도에서 보기</button>
+    <button type="button" id="atlasTableMode" aria-controls="atlasTablePanel" aria-pressed="false">13개 동 나란히 보기</button>
+  </div>
 </div>
-<!-- STEP 3 GIS PANEL END -->
-            <!-- STEP 4 BOUNDARY SOURCE START -->
-<p class="mb-6 px-1 text-xs text-gray-500 leading-relaxed break-keep">
+<div id="atlasMapPanel">
+  <div class="atlas-grid">
+    <div class="atlas-mapcol">
+      <div class="atlas-controls" id="detailMapFilters">
+        <label>행정동 검색<input id="detailMapSearch" type="search" list="atlasNames" placeholder="예: 계림1동" autocomplete="off"></label><datalist id="atlasNames"></datalist>
+        <label>행정동 선택<select id="detailMapDongSelect"></select></label>
+        <label>통계 분야<select id="atlasMapGroup"></select></label>
+        <label>지도 표시 지표<select id="detailMapMetricSelect"></select></label>
+      </div>
+      <div class="atlas-tools"><button type="button" id="atlasReset">동구 전체보기</button><a href="#atlasStatsTitle">전체 지표로 이동 ↓</a></div>
+      <div class="atlas-canvas"><div id="detailMap" aria-label="동구 행정동 네이버 지도"></div><div id="atlasBoundaryMap" aria-label="동구 행정동 경계도"></div></div>
+      <p id="detailMapStatus" role="status">지도를 불러오는 중입니다.</p>
+      <div id="detailMapLegend" aria-label="지도 범례"></div>
+      <p class="atlas-source">
     경계 자료: 2026.07.01 버전 · 원자료:
     <a href="https://sgis.kostat.go.kr"
        target="_blank" rel="noopener noreferrer"
@@ -1791,49 +1396,59 @@
     본 화면에서는 동구 경계를 추출하고 연결용 이름을 추가했습니다.
     경계 좌표는 변경하지 않았습니다.
 </p>
-<!-- STEP 4 BOUNDARY SOURCE END -->
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+    </div>
+    <section class="atlas-reading" aria-labelledby="atlasStatsTitle">
+      <h3 id="atlasStatsTitle" tabindex="-1" aria-live="polite">동구 전체 지표</h3>
+      <p>일람표와 같은 값입니다. 항목마다 단위와 기준시점이 다릅니다.</p>
+      <div class="atlas-tools"><button type="button" id="atlasDongBack">행정동 다시 선택</button><button type="button" id="atlasReport" hidden>이 동의 리포트·의제</button></div>
+      <div id="detailMapSummary"></div>
+    </section>
+  </div>
+</div>
+
+            <div id="atlasTablePanel" hidden>
                 <div class="mb-4 flex flex-col md:flex-row md:items-end gap-2">
                     <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2 break-keep"><i class="fa-solid fa-table-list text-gray-500"></i> 행정동별 세부 지표 일람표</h2>
                     <p class="text-sm text-blue-600 font-medium md:ml-4 break-keep">💡 팁: 헤더를 클릭하면 전체 동 순위를 한눈에 비교하는 차트가 나타납니다.</p>
                 </div>
                 
+                <label class="atlas-group-label">표시 분야<select id="atlasTableGroup"></select></label>
                 <div class="table-container rounded-xl border border-gray-300 shadow-sm">
                     <table class="w-full text-xs md:text-sm text-center border-collapse">
                         <thead class="border-b-2 border-gray-400">
                             <tr>
                                 <th class="px-4 py-4 sticky-col bg-gray-100 text-gray-800 border-r border-gray-300 font-black">행정동</th>
-                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" onclick="openModal('총 인구', 'pop')">총 인구(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
-                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" onclick="openModal('남성', 'male')">남성(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
-                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" onclick="openModal('여성', 'female')">여성(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
-                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" onclick="openModal('유소년', 'youthPop')">유소년(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
-                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" onclick="openModal('고령', 'eldPop')">고령(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
-                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" onclick="openModal('세대수', 'households')">세대수(개)<span class="date-badge text-blue-500/70">26. 9.</span></th>
-                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" onclick="openModal('1인가구', 'onePop')">1인가구(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
-                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" onclick="openModal('세대당 인구수', 'ppHouse')">세대당 인구수(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
+                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" data-key="pop" data-group="0" onclick="openModal('총 인구', 'pop')">총 인구(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
+                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" data-key="male" data-group="0" onclick="openModal('남성', 'male')">남성(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
+                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" data-key="female" data-group="0" onclick="openModal('여성', 'female')">여성(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
+                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" data-key="youthPop" data-group="0" onclick="openModal('유소년', 'youthPop')">유소년(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
+                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" data-key="eldPop" data-group="0" onclick="openModal('고령', 'eldPop')">고령(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
+                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" data-key="households" data-group="0" onclick="openModal('세대수', 'households')">세대수(개)<span class="date-badge text-blue-500/70">26. 9.</span></th>
+                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" data-key="onePop" data-group="0" onclick="openModal('1인가구', 'onePop')">1인가구(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
+                                <th class="px-4 py-4 bg-blue-50 text-blue-900 border-b-2 border-blue-200 cursor-pointer hover:bg-blue-100 transition" data-key="ppHouse" data-group="0" onclick="openModal('세대당 인구수', 'ppHouse')">세대당 인구수(명)<span class="date-badge text-blue-500/70">26. 9.</span></th>
                                 
-                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-amber-50 text-amber-900 border-b-2 border-amber-200 cursor-pointer hover:bg-amber-100 transition" onclick="openModal('단독주택', 'singleHousePct')">단독주택(%)<span class="date-badge text-amber-500/80">24년</span></th>
-                                <th class="px-4 py-4 bg-amber-50 text-amber-900 border-b-2 border-amber-200 cursor-pointer hover:bg-amber-100 transition" onclick="openModal('연립다세대', 'multiHousePct')">연립다세대(%)<span class="date-badge text-amber-500/80">24년</span></th>
-                                <th class="px-4 py-4 bg-amber-50 text-amber-900 border-b-2 border-amber-200 cursor-pointer hover:bg-amber-100 transition" onclick="openModal('아파트', 'aptPct')">아파트(%)<span class="date-badge text-amber-500/80">24년</span></th>
-                                <th class="px-4 py-4 bg-amber-50 text-amber-900 border-b-2 border-amber-200 cursor-pointer hover:bg-amber-100 transition" onclick="openModal('노후주택', 'oldPct')">노후주택(%)<span class="date-badge text-amber-500/80">24년</span></th>
+                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-amber-50 text-amber-900 border-b-2 border-amber-200 cursor-pointer hover:bg-amber-100 transition" data-key="singleHousePct" data-group="1" onclick="openModal('단독주택', 'singleHousePct')">단독주택(%)<span class="date-badge text-amber-500/80">24년</span></th>
+                                <th class="px-4 py-4 bg-amber-50 text-amber-900 border-b-2 border-amber-200 cursor-pointer hover:bg-amber-100 transition" data-key="multiHousePct" data-group="1" onclick="openModal('연립다세대', 'multiHousePct')">연립다세대(%)<span class="date-badge text-amber-500/80">24년</span></th>
+                                <th class="px-4 py-4 bg-amber-50 text-amber-900 border-b-2 border-amber-200 cursor-pointer hover:bg-amber-100 transition" data-key="aptPct" data-group="1" onclick="openModal('아파트', 'aptPct')">아파트(%)<span class="date-badge text-amber-500/80">24년</span></th>
+                                <th class="px-4 py-4 bg-amber-50 text-amber-900 border-b-2 border-amber-200 cursor-pointer hover:bg-amber-100 transition" data-key="oldPct" data-group="1" onclick="openModal('노후주택', 'oldPct')">노후주택(%)<span class="date-badge text-amber-500/80">24년</span></th>
                                 
-                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" onclick="openModal('사업체', 'bizCount')">사업체(개)<span class="date-badge text-purple-400/80">24년</span></th>
-                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" onclick="openModal('종사자', 'bizWorker')">종사자(명)<span class="date-badge text-purple-400/80">24년</span></th>
-                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" onclick="openModal('사회연대경제', 'socEco')">사회연대경제(개)<span class="date-badge text-purple-400/80">26년</span></th>
-                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" onclick="openModal('문화체육시설', 'cult')">문화체육시설(개)<span class="date-badge text-purple-400/80">24년</span></th>
-                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" onclick="openModal('유치원/보육시설', 'kin')">유치원/보육시설(개)<span class="date-badge text-purple-400/80">24년</span></th>
-                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" onclick="openModal('사회복지시설', 'wel')">사회복지시설(개)<span class="date-badge text-purple-400/80">24년</span></th>
+                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" data-key="bizCount" data-group="2" onclick="openModal('사업체', 'bizCount')">사업체(개)<span class="date-badge text-purple-400/80">24년</span></th>
+                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" data-key="bizWorker" data-group="2" onclick="openModal('종사자', 'bizWorker')">종사자(명)<span class="date-badge text-purple-400/80">24년</span></th>
+                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" data-key="socEco" data-group="2" onclick="openModal('사회연대경제', 'socEco')">사회연대경제(개)<span class="date-badge text-purple-400/80">26년</span></th>
+                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" data-key="cult" data-group="2" onclick="openModal('문화체육시설', 'cult')">문화체육시설(개)<span class="date-badge text-purple-400/80">24년</span></th>
+                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" data-key="kin" data-group="2" onclick="openModal('유치원/보육시설', 'kin')">유치원/보육시설(개)<span class="date-badge text-purple-400/80">24년</span></th>
+                                <th class="px-4 py-4 bg-purple-50 text-purple-900 border-b-2 border-purple-200 cursor-pointer hover:bg-purple-100 transition" data-key="wel" data-group="2" onclick="openModal('사회복지시설', 'wel')">사회복지시설(개)<span class="date-badge text-purple-400/80">24년</span></th>
                                 
-                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" onclick="openModal('기초연금수급', 'pen')">기초연금수급(명)<span class="date-badge text-rose-400/80">25. 1.</span></th>
-                                <th class="px-4 py-4 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" onclick="openModal('장애인 등록', 'dis')">장애인 등록(명)<span class="date-badge text-rose-400/80">25. 1.</span></th>
-                                <th class="px-4 py-4 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" onclick="openModal('외국인 등록', 'forgn')">외국인 등록(명)<span class="date-badge text-rose-400/80">26. 3.</span></th>
-                                <th class="px-4 py-4 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" onclick="openModal('병상수', 'beds')">병상수(개)<span class="date-badge text-rose-400/80">24년</span></th>
-                                <th class="px-4 py-4 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" onclick="openModal('병원수', 'hosp')">병원수(개)<span class="date-badge text-rose-400/80">24년</span></th>
+                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" data-key="pen" data-group="3" onclick="openModal('기초연금수급', 'pen')">기초연금수급(명)<span class="date-badge text-rose-400/80">25. 1.</span></th>
+                                <th class="px-4 py-4 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" data-key="dis" data-group="3" onclick="openModal('장애인 등록', 'dis')">장애인 등록(명)<span class="date-badge text-rose-400/80">25. 1.</span></th>
+                                <th class="px-4 py-4 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" data-key="forgn" data-group="3" onclick="openModal('외국인 등록', 'forgn')">외국인 등록(명)<span class="date-badge text-rose-400/80">26. 3.</span></th>
+                                <th class="px-4 py-4 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" data-key="beds" data-group="3" onclick="openModal('병상수', 'beds')">병상수(개)<span class="date-badge text-rose-400/80">24년</span></th>
+                                <th class="px-4 py-4 bg-rose-50 text-rose-900 border-b-2 border-rose-200 cursor-pointer hover:bg-rose-100 transition" data-key="hosp" data-group="3" onclick="openModal('병원수', 'hosp')">병원수(개)<span class="date-badge text-rose-400/80">24년</span></th>
                                 
-                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-emerald-50 text-emerald-900 border-b-2 border-emerald-200 cursor-pointer hover:bg-emerald-100 transition" onclick="openModal('녹지비율', 'greenPct')">녹지비율(%)<span class="date-badge text-emerald-500/70">24년</span></th>
-                                <th class="px-4 py-4 bg-emerald-50 text-emerald-900 border-b-2 border-emerald-200 cursor-pointer hover:bg-emerald-100 transition" onclick="openModal('공원면적', 'parkArea')">공원면적(㎡)<span class="date-badge text-emerald-500/70">24년</span></th>
+                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-emerald-50 text-emerald-900 border-b-2 border-emerald-200 cursor-pointer hover:bg-emerald-100 transition" data-key="greenPct" data-group="4" onclick="openModal('녹지비율', 'greenPct')">녹지비율(%)<span class="date-badge text-emerald-500/70">24년</span></th>
+                                <th class="px-4 py-4 bg-emerald-50 text-emerald-900 border-b-2 border-emerald-200 cursor-pointer hover:bg-emerald-100 transition" data-key="parkArea" data-group="4" onclick="openModal('공원면적', 'parkArea')">공원면적(㎡)<span class="date-badge text-emerald-500/70">24년</span></th>
                                 
-                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-orange-50 text-orange-900 border-b-2 border-orange-200 cursor-pointer hover:bg-orange-100 transition" onclick="openModal('보행사고', 'acc')">보행사고(건)<span class="date-badge text-orange-500/80">24년</span></th>
+                                <th class="px-4 py-4 border-l-2 border-gray-300 bg-orange-50 text-orange-900 border-b-2 border-orange-200 cursor-pointer hover:bg-orange-100 transition" data-key="acc" data-group="5" onclick="openModal('보행사고', 'acc')">보행사고(건)<span class="date-badge text-orange-500/80">24년</span></th>
                             </tr>
                         </thead>
                         <tbody id="tableBody" class="divide-y divide-gray-200 bg-white"></tbody>
@@ -4938,6 +4553,7 @@
         function initApp() {
             renderUIElements();
             renderTable();
+            window.portalAtlas.init();
             initCharts();
             setupAgendaTabs();
             
@@ -5143,9 +4759,8 @@ function updateAgendaReport(dong) {
                     <td class="px-4 py-3 ${popBase}">${formatNum(d.female)}</td>
                     <td class="px-4 py-3 ${popBase}">${formatNum(d.youthPop)}</td>
                     <td class="px-4 py-3 ${popBase}">${formatNum(d.eldPop)}</td>
+                    <td class="px-4 py-3 ${popBase}">${formatNum(d.households)}</td>
                     <td class="px-4 py-3 ${popBase}">${formatNum(d.onePop)}</td>
-                    <!-- 👇 [세대수] 새로 추가된 칸입니다! -->
-                   <td class="px-4 py-3 ${popBase}">${formatNum(d.households)}</td>
                    <!-- 동구 합계의 세대당 인구수는 - 표시 -->
                    <td class="px-4 py-3 ${popBase}"> ${name === '동구 합계' ? '-' : formatRaw(d.ppHouse)} </td>
                     <td class="px-4 py-3 border-l-2 border-gray-200 ${houseBase}">${formatPct(d.singleHousePct)}</td>
@@ -5391,7 +5006,8 @@ function updateAgendaReport(dong) {
                 document.getElementById('btn-tab2').style.display = 'flex';
                 document.getElementById('btn-tab3').style.display = 'flex';
                 document.getElementById('btn-tab4').style.display = 'none';
-                switchMainTab('tab1'); // 첫 화면은 핵심 비율 다각화
+                window.portalAtlas.switchView('map');
+                switchMainTab('tab3');
             } else if (mode === 'complaint') {
                 // 민원데이터 모드: 4번 탭만 보이고 나머지 숨김
                 document.getElementById('btn-tab1').style.display = 'none';
@@ -5411,609 +5027,192 @@ function updateAgendaReport(dong) {
             document.getElementById('entry-' + intro.dataset.returnService)?.focus();
         }
     </script>
-    <!-- STEP 4 BOUNDARY SCRIPT START -->
-<script>
-    let portalBoundaryLayer = null;
-    let portalBoundaryState = 'idle';
-    let portalBoundaryBounds = null;
-    let portalBoundaryNeedsFit = false;
-    let portalBoundaryError = '';
-
-    function fitDongBoundaryView() {
-        const element = document.getElementById('detailMap');
-
-        if (!portalBoundaryNeedsFit || !portalBoundaryBounds ||
-            !element || !element.clientWidth || !element.clientHeight) {
-            return;
-        }
-
-        portalDetailMap.fitBounds(portalBoundaryBounds, {
-            top: 40,
-            right: 40,
-            bottom: 40,
-            left: 40
-        });
-
-        portalBoundaryNeedsFit = false;
-    }
-
-    async function ensureDongBoundaries() {
-        if (!portalDetailMap || portalMapAuthFailed) return;
-
-        let timer;
-
-        try {
-            // 이미 불러온 경계는 중복 생성하지 않음
-            if (portalBoundaryState === 'ready') {
-                fitDongBoundaryView();
-                setDetailMapStatus(
-                    '동구 13개 행정동 경계가 표시되었습니다.'
-                );
-                return;
-            }
-
-            if (portalBoundaryState === 'loading') {
-                setDetailMapStatus(
-                    '행정동 경계를 불러오고 있습니다.'
-                );
-                return;
-            }
-
-            if (portalBoundaryState === 'failed') {
-                setDetailMapStatus(portalBoundaryError);
-                return;
-            }
-
-            portalBoundaryState = 'loading';
-            setDetailMapStatus('행정동 경계를 불러오고 있습니다.');
-
-            const controller = new AbortController();
-            timer = setTimeout(() => controller.abort(), 15000);
-
-            const response = await fetch(
-                './dong-gu-boundary.geojson',
-                { signal: controller.signal }
-            );
-
-            if (!response.ok) {
-                throw new Error(
-                    '경계 파일 요청 실패: HTTP ' + response.status
-                );
-            }
-
-            const geo = await response.json();
-
-            if (portalMapAuthFailed) {
-                portalBoundaryState = 'idle';
-                return;
-            }
-
-            // GeoJSON 형식과 13개 행정동 확인
-            if (geo.type !== 'FeatureCollection' ||
-                !Array.isArray(geo.features) ||
-                geo.features.length !== 13) {
-                throw new Error(
-                    '경계 파일에 13개 행정동이 있어야 합니다.'
-                );
-            }
-
-            // 경계 이름과 기존 통계 데이터 연결 확인
-            const names = geo.features.map(
-                feature => feature.properties?.dong_key
-            );
-
-            if (DONG_ORDER.length !== 13 ||
-                new Set(names).size !== 13 ||
-                !DONG_ORDER.every(name =>
-                    names.includes(name) &&
-                    Object.prototype.hasOwnProperty.call(dongData, name)
-                )) {
-                throw new Error(
-                    '경계 이름과 기존 행정동 데이터가 일치하지 않습니다.'
-                );
-            }
-
-            if (!geo.features.every(feature =>
-                feature.type === 'Feature' &&
-                ['Polygon', 'MultiPolygon'].includes(
-                    feature.geometry?.type
-                ) &&
-                Array.isArray(feature.geometry.coordinates)
-            )) {
-                throw new Error(
-                    '행정동 경계 도형 형식이 올바르지 않습니다.'
-                );
-            }
-
-            // 경도·위도 순서 및 동구 주변 좌표 범위 확인
-            const box = geo.bbox;
-
-            if (!Array.isArray(box) || box.length !== 4 ||
-                !box.every(Number.isFinite) ||
-                !(126 < box[0] && box[0] < box[2] && box[2] < 128 &&
-                  34 < box[1] && box[1] < box[3] && box[3] < 36)) {
-                throw new Error(
-                    '경계 파일의 좌표 범위를 확인해주세요.'
-                );
-            }
-
-            portalBoundaryBounds = new naver.maps.LatLngBounds(
-                new naver.maps.LatLng(box[1], box[0]),
-                new naver.maps.LatLng(box[3], box[2])
-            );
-
-            // 기존 지도에 경계 레이어 추가
-            portalBoundaryLayer = new naver.maps.Data();
-
-            const added = portalBoundaryLayer.addGeoJson({
-    type: 'FeatureCollection',
-    features: geo.features
-});
-
-            if (added.length !== 13) {
-                throw new Error(
-                    '지도에 추가된 행정동 수가 올바르지 않습니다.'
-                );
-            }
-
-            // 아직 지표와 연결하지 않으므로 모두 같은 색 사용
-            portalBoundaryLayer.setStyle({
-                fillColor: '#10b981',
-                fillOpacity: 0.08,
-                strokeColor: '#047857',
-                strokeWeight: 2,
-                strokeOpacity: 0.9
-            });
-
-            portalBoundaryLayer.setMap(portalDetailMap);
-
-            portalBoundaryState = 'ready';
-            portalBoundaryNeedsFit = true;
-            // STEP 5 METRIC HOOK START
-try {
-    if (typeof initDetailElderMetric === 'function') {
-        initDetailElderMetric();
-    }
-} catch (error) {
-    console.warn('지도 지표 초기화 실패:', error.message);
-}
-// STEP 5 METRIC HOOK END
-
-            fitDongBoundaryView();
-
-            setDetailMapStatus(
-                '동구 13개 행정동 경계가 표시되었습니다.'
-            );
-        } catch (error) {
-            if (portalBoundaryLayer) {
-                portalBoundaryLayer.setMap(null);
-            }
-
-            portalBoundaryLayer = null;
-            portalBoundaryState = 'failed';
-
-            portalBoundaryError =
-                '경계를 표시하지 못했습니다. 파일 업로드·경로·동 이름을 확인한 뒤 새로고침해주세요. 기존 표는 계속 사용할 수 있습니다.';
-
-            if (!portalMapAuthFailed) {
-                setDetailMapStatus(portalBoundaryError);
-            }
-
-            console.warn(
-                '행정동 경계 로딩 실패:',
-                error.message
-            );
-        } finally {
-            clearTimeout(timer);
-        }
-    }
-</script>
-<!-- STEP 4 BOUNDARY SCRIPT END -->
-
-    <!-- STEP 5 ELDER SCRIPT START -->
-<script>
-let portalElderLayer = null;
-
-function initDetailElderMetric() {
-    const layer = portalBoundaryLayer;
-
-    // 지도·경계가 준비된 뒤 한 번만 연결합니다.
-    if (!layer || !portalDetailMap || portalMapAuthFailed ||
-        portalElderLayer === layer) return;
-
-    const listeners = [];
-    let infoWindow;
-    let dongSelect;
-    let onDongChange;
-    let metricSelect;
-    let onMetricChange;
-    let tableSync = null; // STEP 7
-    const originalStyle = layer.getStyle();
-
-    try {
-        dongSelect = document.getElementById('detailMapDongSelect');
-        const legend = document.getElementById('detailMapLegend');
-        const summary = document.getElementById('detailMapSummary');
-
-        if (!dongSelect || !legend || !summary) {
-            throw new Error('지도 선택·범례·요약 영역을 확인해주세요.');
-        }
-
-        // 통계값이 아니라 지표 이름·단위·화면 색상 기준만 정의합니다.
-const metrics = {
-    eldPop: {
-        label: '고령인구 수', unit: '명', mode: 'number',
-        cuts: [1000, 2000, 3000, 4000]
-    },
-    pop: {
-        label: '총 인구', unit: '명', mode: 'number',
-        cuts: [5000, 10000, 15000, 20000]
-    },
-    youthPop: {
-        label: '유소년 인구', unit: '명', mode: 'number',
-        cuts: [500, 1000, 1500, 2000]
-    },
-    ppHouse: {
-        label: '세대당 인구수', unit: '명', mode: 'raw',
-        cuts: [1.5, 2, 2.5, 3]
-    },
-    singleHousePct: {
-        label: '단독주택 비율', unit: '%', mode: 'raw',
-        cuts: [20, 40, 60, 80]
-    },
-    aptPct: {
-        label: '아파트 비율', unit: '%', mode: 'raw',
-        cuts: [20, 40, 60, 80]
-    },
-    oldPct: {
-        label: '노후주택 비율', unit: '%', mode: 'raw',
-        cuts: [20, 40, 60, 80]
-    },
-    bizCount: {
-        label: '사업체 수', unit: '개', mode: 'number',
-        cuts: [500, 1000, 2000, 4000]
-    },
-    wel: {
-        label: '사회복지시설 수', unit: '개', mode: 'raw',
-        cuts: [5, 10, 20, 30]
-    }
-};
-
-const palette = [
-    '#d1fae5', '#6ee7b7', '#34d399', '#059669', '#064e3b'
-];
-
-const valid = value => Number.isFinite(value) && value >= 0;
-let metricKey = 'eldPop';
-let bins = [];
-
-// 기존 표와 같은 숫자 표시 방식을 사용합니다.
-// 비율·세대당 인구수는 새로 반올림하지 않습니다.
-function metricText(value, metric) {
-    if (!valid(value)) return '자료 없음';
-
-    const text = metric.mode === 'number'
-        ? Number(value).toLocaleString()
-        : String(value);
-
-    return text + metric.unit;
-}
-
-// 선택한 지표의 색상 구간과 범례 문구를 준비합니다.
-function updateBins() {
-    const metric = metrics[metricKey];
-    const cuts = metric.cuts;
-    const labelValue = value =>
-        value.toLocaleString('ko-KR') + metric.unit;
-
-    bins = [...cuts, Infinity].map((max, index) => ({
-        max,
-        color: palette[index],
-        label: index === 0
-            ? labelValue(max) + ' 미만'
-            : labelValue(cuts[index - 1]) + ' 이상' +
-              (max === Infinity
-                  ? ''
-                  : ' ~ ' + labelValue(max) + ' 미만')
-    }));
-}
-
-updateBins();
-
-        const features = new Map();
-        let selected = '';
-        let hovered = '';
-
-        layer.forEach(feature => {
-            features.set(feature.getProperty('dong_key'), feature);
-        });
-
-        if (!DONG_ORDER.every(name => features.has(name) && dongData[name])) {
-            throw new Error('행정동 경계와 통계 데이터 연결을 확인해주세요.');
-        }
-
-        // 기존 dongData의 고령인구 수로 색상만 결정합니다.
-        function paint() {
-            layer.setStyle(feature => {
-                const name = feature.getProperty('dong_key');
-                const value = dongData[name]?.[metricKey];
-                const active = name === selected;
-                const over = name === hovered;
-
-                return {
-                    fillColor: valid(value)
-                        ? bins.find(bin => value < bin.max).color
-                        : '#cbd5e1',
-                    fillOpacity: 0.65,
-                    strokeColor: active
-                        ? '#2563eb'
-                        : (over ? '#0f172a' : '#047857'),
-                    strokeWeight: active ? 4 : (over ? 3 : 1.5),
-                    strokeOpacity: 1,
-                    clickable: true,
-                    zIndex: active ? 3 : (over ? 2 : 1)
-                };
-            });
-        }
-
-        // 요약 카드와 정보창에서 동일한 기존 값을 표시합니다.
-        function makeCard(name) {
-    const data = dongData[name];
-    const card = document.createElement('div');
-
-    card.style.cssText =
-        'padding:12px;font-size:13px;line-height:1.8;color:#334155;';
-
-    const title = document.createElement('strong');
-    title.textContent = name;
-    card.appendChild(title);
-
-    // 현재 선택한 지표를 먼저 강조해서 표시합니다.
-    const metric = metrics[metricKey];
-    const selectedValue = document.createElement('div');
-
-    selectedValue.style.cssText =
-        'font-weight:700;color:#047857;margin:4px 0;';
-
-    selectedValue.textContent =
-        metric.label + ': ' + metricText(data[metricKey], metric);
-
-    card.appendChild(selectedValue);
-
-    // 기존 핵심 통계도 유지하되 같은 항목은 중복 표시하지 않습니다.
-    const core = [
-        {
-            key: 'eldPop', label: '고령인구',
-            unit: '명', mode: 'number'
-        },
-        {
-            key: 'pop', label: '전체 인구',
-            unit: '명', mode: 'number'
-        },
-        {
-            key: 'households', label: '세대수',
-            unit: '세대', mode: 'number'
-        }
-    ];
-
-    core.filter(item => item.key !== metricKey).forEach(item => {
-        const row = document.createElement('div');
-
-        row.textContent =
-            item.label + ': ' + metricText(data[item.key], item);
-
-        card.appendChild(row);
+    <script>
+// 지도와 일람표는 표시 상태만 공유한다. 지표값·단위·기준일은 기존 표에서 읽는다.
+window.portalAtlas = (() => {
+  const el = id => document.getElementById(id);
+  const node = (tag,text) => Object.assign(document.createElement(tag),{textContent:text ?? ''});
+  const svgNode = (tag,attrs) => {
+    const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); return n;
+  };
+  const groups = ['인구·가구','주거','경제·생활시설','보건·복지','녹지·환경','교통·안전'];
+  const fixedCuts = {eldPop:[1000,2000,3000,4000],pop:[5000,10000,15000,20000],youthPop:[500,1000,1500,2000],ppHouse:[1.5,2,2.5,3],singleHousePct:[20,40,60,80],aptPct:[20,40,60,80],oldPct:[20,40,60,80],bizCount:[500,1000,2000,4000],wel:[5,10,20,30]};
+  const colors=['#d1fae5','#90e4bc','#42bd92','#138266','#064e3b'], missing='#cbd5e1';
+  let fields=[], selected='', key='eldPop', mode='map', cuts=[], sync, ready=false;
+  let geo, loadPromise, svg, nativeMap, layer, bounds, popup, authFailed=portalMapAuthFailed, nativeError=false, lastSize='', needsFit=true;
+  const shapes=new Map(), anchors=new Map(), labels=[];
+  const row = name => Array.from(el('tableBody').rows).find(r=>r.dataset.dong===name);
+  const item = () => fields.find(f=>f.key===key);
+  const val = (name,f) => row(name)?.cells[f.index]?.textContent.trim() || '-';
+  const shown = () => mode==='map' && !!el('detailMap').offsetWidth;
+  function setStatus() {
+    const t=el('detailMapStatus'); if(!t)return;
+    const active=!!layer&&!authFailed&&!nativeError;
+    el('atlasBoundaryMap').hidden=active;
+    t.textContent=active?'네이버 지도 · 행정동을 누르면 전체 지표가 바뀝니다.':
+      geo?'행정동 경계도 · 네이버 배경지도 없이도 동을 선택할 수 있습니다.':
+      loadPromise?'동구 행정동 경계를 불러오는 중입니다.':'지도를 표시할 수 없습니다. 행정동 목록에서 같은 통계를 볼 수 있습니다.';
+  }
+  function fillGroups(select) {
+    select.replaceChildren(new Option('전체 분야',''),...groups.map((g,i)=>new Option(g,String(i))));
+  }
+  function renderStats() {
+    const name=selected||'동구 합계', root=el('detailMapSummary');
+    el('atlasStatsTitle').textContent=(selected||'동구 합계')+' · 전체 '+fields.length+'개 지표';
+    const frag=document.createDocumentFragment();
+    groups.forEach((g,i)=>{
+      const table=node('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+      table.setAttribute('aria-label',g+' 지표');['지표 · 기준',name,'동구 평균'].forEach(h=>{const cell=node('th',h);cell.scope='col';head.append(cell)});
+      frag.append(node('h4',g),table);
+      fields.filter(f=>f.group===i).forEach(f=>{
+        const tr=body.insertRow();tr.dataset.key=f.key;
+        const th=node('th',f.title);th.scope='row';th.append(node('small',f.date));tr.append(th,node('td',val(name,f)),node('td',val('동구 평균',f)));
+      });
     });
-
-    return card;
-}
-
-        infoWindow = new naver.maps.InfoWindow({
-            content: '',
-            borderColor: '#cbd5e1',
-            borderWidth: 1,
-            backgroundColor: '#ffffff',
-            disableAutoPan: true
-        });
-
-        function selectDong(name, coord) {
-            if (name && !features.has(name)) return;
-
-            selected = name;
-            hovered = '';
-            dongSelect.value = name;
-            if (tableSync) tableSync.sync(name); // STEP 7
-
-            paint();
-            infoWindow.close();
-
-            // '동구 전체'를 선택하면 선택 강조를 해제합니다.
-            if (!name) {
-                summary.textContent =
-                    '지도 또는 행정동 목록에서 지역을 선택해주세요.';
-
-                portalDetailMap.fitBounds(portalBoundaryBounds, {
-                    top: 40,
-                    right: 40,
-                    bottom: 40,
-                    left: 40
-                });
-                return;
-            }
-
-            summary.replaceChildren(makeCard(name));
-
-            const position =
-                coord || features.get(name).getBounds().getCenter();
-
-            // 지도 중심을 이동하지 않고 선택 강조와 정보창만 갱신합니다.
-
-            infoWindow.setContent(makeCard(name));
-            infoWindow.open(portalDetailMap, position);
-        }
-
-        // 지표를 바꿀 때마다 같은 영역의 범례를 갱신합니다.
-function renderMetricLegend() {
-    legend.replaceChildren();
-
-    const title = document.createElement('strong');
-    title.style.cssText =
-        'display:block;font-size:12px;margin-bottom:8px;';
-
-    title.textContent =
-        metrics[metricKey].label + ' (' + metrics[metricKey].unit + ')';
-
-    legend.appendChild(title);
-
-    [...bins, { color: '#cbd5e1', label: '자료 없음' }].forEach(bin => {
-        const row = document.createElement('div');
-
-        row.style.cssText =
-            'display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px;';
-
-        const swatch = document.createElement('span');
-
-        swatch.style.cssText =
-            'width:18px;height:12px;flex:none;border:1px solid #94a3b8;';
-
-        swatch.style.backgroundColor = bin.color;
-
-        const label = document.createElement('span');
-        label.textContent = bin.label;
-
-        row.append(swatch, label);
-        legend.appendChild(row);
+    root.replaceChildren(frag);el('atlasReport').hidden=!selected;
+  }
+  function select(name,{focus=false,coord=null}={}) {
+    if(name&&!DONG_ORDER.includes(name))return;
+    selected=name;
+    const dongList=el('detailMapDongSelect');
+    if(dongList.options.length!==DONG_ORDER.length+1)dongList.replaceChildren(new Option('동구 전체',''),...DONG_ORDER.map(n=>new Option(n,n)));
+    dongList.value=name;el('detailMapSearch').value=name;
+    sync?.sync(name);renderStats();paint();
+    if(popup){popup.close();if(name&&shown()&&layer&&!authFailed&&!nativeError){
+      const content=node('div',name+' · '+item().title+' '+val(name,item()));content.style.padding='6px 10px';
+      popup.setContent(content);popup.open(nativeMap,coord||anchors.get(name).latLng);
+    }}
+    if(focus)el('atlasStatsTitle').focus();
+  }
+  function switchView(next) {
+    mode=next; const map=mode==='map';
+    el('atlasMapPanel').hidden=!map;el('atlasTablePanel').hidden=map;
+    el('atlasMapMode').setAttribute('aria-pressed',String(map));el('atlasTableMode').setAttribute('aria-pressed',String(!map));
+    if(map)requestAnimationFrame(refresh);
+  }
+  function fillMetrics() {
+    const group=el('atlasMapGroup').value,fs=fields.filter(f=>group===''||f.group===Number(group));
+    const menu=el('detailMapMetricSelect');menu.replaceChildren(...fs.map(f=>new Option(f.title,f.key)));
+    if(!fs.some(f=>f.key===key))key=fs[0].key;menu.value=key;updateMetric();
+  }
+  function updateMetric() {
+    const f=item(),nums=[...new Set(DONG_ORDER.map(n=>dongData[n][key]).filter(Number.isFinite))].sort((a,b)=>a-b);
+    cuts=fixedCuts[key]||[...new Set([1,2,3,4].map(i=>nums[Math.floor(i*nums.length/5)]).filter(n=>Number.isFinite(n)&&n>nums[0]))];
+    const legend=el('detailMapLegend'),list=node('ul');
+    const band=(v)=>v.toLocaleString('ko-KR')+f.unit;
+    const add=(c,t)=>{const li=node('li'),s=node('i');s.style.background=c;li.append(s,document.createTextNode(t));list.append(li)};
+    [...cuts,Infinity].forEach((limit,i)=>add(colors[i],!cuts.length?'같은 구간':i===0?band(limit)+' 미만':i===cuts.length?band(cuts[i-1])+' 이상':band(cuts[i-1])+' 이상 ~ '+band(limit)+' 미만'));
+    add(missing,'자료 없음');legend.replaceChildren(node('strong',f.title+' · 범례'),list);
+    if(selected)select(selected);else paint();
+  }
+  function color(name){const v=dongData[name]?.[key];return Number.isFinite(v)?colors[cuts.filter(c=>v>=c).length]:missing}
+  function style(name,over=false){return {fillColor:color(name),fillOpacity:.75,strokeColor:name===selected?'#163a75':over?'#342d26':'#426859',strokeWeight:name===selected?4:over?3:1.2,strokeOpacity:1,clickable:true,zIndex:name===selected?3:1}}
+  let hover='';
+  function paint(){
+    if(layer)layer.setStyle(f=>style(f.getProperty('dong_key'),hover===f.getProperty('dong_key')));
+    shapes.forEach((path,name)=>{const s=style(name,hover===name);path.setAttribute('fill',s.fillColor);path.setAttribute('stroke',s.strokeColor);path.setAttribute('stroke-width',s.strokeWeight)});
+  }
+  // 가장 큰 폴리곤 내부의 수평 단면에서 이름표 위치를 고른다. 경계 좌표는 바꾸지 않는다.
+  function insidePoint(polys) {
+    const area=r=>Math.abs(r.reduce((a,p,i)=>{const q=r[(i+1)%r.length];return a+p[0]*q[1]-q[0]*p[1]},0));
+    const rings=polys.reduce((best,p)=>area(p[0])>area(best[0])?p:best);
+    const ys=rings[0].map(p=>p[1]),lo=Math.min(...ys),h=Math.max(...ys)-lo;
+    let best=null,score=-1;
+    for(let i=1;i<12;i++){const y=lo+h*i/12,xs=[];rings.forEach(r=>r.forEach((p,j)=>{const q=r[(j+1)%r.length];if((p[1]>y)!==(q[1]>y))xs.push(p[0]+(q[0]-p[0])*(y-p[1])/(q[1]-p[1]))}));xs.sort((a,b)=>a-b);
+      for(let j=1;j<xs.length;j+=2){const s=(xs[j]-xs[j-1])*(1-Math.abs(.5-i/12));if(s>score){score=s;best=[(xs[j]+xs[j-1])/2,y]}}
+    }return best||rings[0][0];
+  }
+  function buildBoundaryMap() {
+    const [x0,y0,x1,y1]=geo.bbox, cos=Math.cos((y0+y1)*Math.PI/360),k=Math.min(440/((x1-x0)*cos),350/(y1-y0));
+    const xy=([x,y])=>[250+(x-(x0+x1)/2)*cos*k,190-(y-(y0+y1)/2)*k];
+    svg=svgNode('svg',{viewBox:'0 0 500 380','aria-label':'동구 13개 행정동 경계도',role:'img'});
+    const layerNames=svgNode('g',{}), names=[];
+    geo.features.forEach(f=>{
+      const name=f.properties.dong_key,polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+      const anchor=insidePoint(polys);anchors.set(name,{pair:anchor}); const [x,y]=xy(anchor);
+      const d=polys.flatMap(p=>p.map(r=>r.map((c,i)=>(i?'L':'M')+xy(c).map(v=>v.toFixed(2)).join(',')).join('')+'Z')).join('');
+      const path=svgNode('path',{d,'fill-rule':'evenodd','data-dong':name});svg.append(path);shapes.set(name,path);
+      const side=x<250?-1:1;names.push({name,x,y,side});
+      path.addEventListener('click',()=>select(name,{focus:matchMedia('(max-width:900px)').matches}));path.addEventListener('mouseenter',()=>{hover=name;paint()});path.addEventListener('mouseleave',()=>{hover='';paint()});
     });
-}
+    [-1,1].forEach(side=>{
+      const ns=names.filter(n=>n.side===side).sort((a,b)=>a.y-b.y);
+      let prev=0;ns.forEach((n,i)=>{const yy=Math.min(360-22*(ns.length-1-i),Math.max(n.y,prev+22));prev=yy;
+        const xx=side<0?81:418,g=svgNode('g',{'data-dong-label':n.name,style:'cursor:pointer'});
+        g.append(svgNode('path',{d:'M'+n.x+','+n.y+' L'+xx+','+yy,stroke:'#6c8078',fill:'none','pointer-events':'none'}));
+        const t=svgNode('text',{x:xx+side*3,y:yy+5,'text-anchor':side<0?'end':'start',fill:'#193d30','font-size':17,'font-weight':700});t.textContent=n.name;g.append(t);g.addEventListener('click',()=>select(n.name));layerNames.append(g);
+      });
+    });svg.append(layerNames);el('atlasBoundaryMap').replaceChildren(svg);paint();
+  }
+  async function loadGeo(){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+    try{
+      const response=await fetch('./dong-gu-boundary.geojson',{signal:controller.signal});if(!response.ok)throw Error();
+      const data=await response.json(), names=new Set(data.features.map(f=>f.properties.dong_key));
+      if(data.type!=='FeatureCollection'||data.features.length!==13||!DONG_ORDER.every(n=>names.has(n)&&dongData[n])||!Array.isArray(data.bbox)||data.bbox.length!==4||!data.bbox.every(Number.isFinite)||!data.features.every(f=>['Polygon','MultiPolygon'].includes(f.geometry.type)))throw Error();
+      geo=data;buildBoundaryMap();
+    }catch{geo=null;el('atlasBoundaryMap').textContent='행정동 경계를 불러오지 못했습니다. 위 목록에서 동을 선택하세요.'}
+    finally{clearTimeout(timer);loadPromise=null;setStatus()}
+  }
+  function resetView(){select('');needsFit=true;refresh()}
+  function refresh(){
+    if(!ready||!shown())return;
+    if(!geo&&!loadPromise&&!el('atlasBoundaryMap').textContent){loadPromise=loadGeo();loadPromise.then(refresh);setStatus();return}
+    if(!geo||!window.naver?.maps?.Map||authFailed||nativeError){setStatus();return}
+    const m=naver.maps,box=el('detailMap');
+    try{
+      if(!nativeMap){
+        const [w,s,e,n]=geo.bbox;bounds=new m.LatLngBounds(new m.LatLng(s,w),new m.LatLng(n,e));
+        nativeMap=new m.Map(box,{center:bounds.getCenter(),zoom:13,zoomControl:true,draggable:true,pinchZoom:true,scrollWheel:false,keyboardShortcuts:true});
+        layer=new m.Data(); layer.addGeoJson(geo);layer.setMap(nativeMap);popup=new m.InfoWindow({content:'',disableAutoPan:true});
+        m.Event.addListener(layer,'click',e=>select(e.feature.getProperty('dong_key'),{coord:e.coord,focus:matchMedia('(max-width:900px)').matches}));
+        ['mouseover','mouseout'].forEach(type=>m.Event.addListener(layer,type,e=>{hover=type==='mouseover'?e.feature.getProperty('dong_key'):'';paint()}));
+        anchors.forEach((a,name)=>{a.latLng=new m.LatLng(a.pair[1],a.pair[0]);const label=node('span',name);label.className='atlas-name';
+          const marker=new m.Marker({map:nativeMap,position:a.latLng,title:name,icon:{content:label,anchor:new m.Point(18,7)}});
+          m.Event.addListener(marker,'click',()=>select(name,{focus:matchMedia('(max-width:900px)').matches}));labels.push(marker);
+        });paint();
+      }
+      const size=box.clientWidth+':'+box.clientHeight;
+      if(size!==lastSize){nativeMap.setSize(new m.Size(box.clientWidth,box.clientHeight));lastSize=size;if(!selected)needsFit=true}
+      if(needsFit){nativeMap.fitBounds(bounds,{top:24,right:24,bottom:24,left:24});needsFit=false}
+    }catch{nativeError=true}
+    setStatus();
+  }
+  function init(){
+    if(ready)return;
+    const headers=[...el('tableBody').closest('table').tHead.rows[0].cells].slice(1);
+    fields=headers.map(th=>{const title=th.firstChild.textContent.trim(),unit=title.match(/\(([^()]*)\)$/)?.[1]||'';
+      th.tabIndex=0;th.scope='col';th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();th.click()}});
+      return {index:th.cellIndex,key:th.dataset.key,group:Number(th.dataset.group),title,unit,date:th.querySelector('.date-badge').textContent.trim()};
+    });
+    const selectDong=el('detailMapDongSelect');selectDong.replaceChildren(new Option('동구 전체',''),...DONG_ORDER.map(n=>new Option(n,n)));
+    el('atlasNames').replaceChildren(...DONG_ORDER.map(n=>new Option(n,n)));
+    selectDong.onchange=()=>select(selectDong.value,{focus:matchMedia('(max-width:900px)').matches});
+    const search=el('detailMapSearch');search.oninput=()=>{const q=search.value.trim();if(DONG_ORDER.includes(q))select(q);else if(!q)select('');
+      else{selectDong.replaceChildren(new Option('검색 결과에서 선택',''),...DONG_ORDER.filter(n=>n.includes(q)).map(n=>new Option(n,n)));}};
+    const fullOptions=()=>selectDong.replaceChildren(new Option('동구 전체',''),...DONG_ORDER.map(n=>new Option(n,n)));
+    function restore(){fullOptions();selectDong.value=selected}
+    search.addEventListener('input',()=>{if(!search.value||DONG_ORDER.includes(search.value))restore()});
+    selectDong.addEventListener('change',restore);
+    el('atlasDongBack').onclick=()=>el('detailMapDongSelect').focus();
+    el('atlasReport').onclick=()=>{if(!selected)return;const r=el('reportSelect');r.value=selected;r.dispatchEvent(new Event('change'));switchMainTab('tab2');r.focus()};
+    el('atlasReset').onclick=()=>{fullOptions();resetView()};
+    sync=initDetailTableSync(name=>{fullOptions();switchView('map');select(name,{focus:true})});
+    el('atlasMapMode').onclick=()=>switchView('map');el('atlasTableMode').onclick=()=>switchView('table');
+    fillGroups(el('atlasMapGroup'));fillGroups(el('atlasTableGroup'));el('atlasMapGroup').onchange=fillMetrics;
+    el('detailMapMetricSelect').onchange=e=>{key=e.target.value;updateMetric()};
+    el('atlasTableGroup').onchange=e=>{
+      const g=e.target.value;for(const f of fields){const hide=g!==''&&f.group!==Number(g);headers[f.index-1].hidden=hide;for(const r of el('tableBody').rows)r.cells[f.index].hidden=hide}
+    };
+    ready=true;fillMetrics();renderStats();
+    if(window.ResizeObserver)new ResizeObserver(()=>{if(shown())requestAnimationFrame(refresh)}).observe(el('detailMap'));
+    else window.addEventListener('resize',()=>requestAnimationFrame(refresh));
+  }
+  return {init,refresh,switchView,authError(){authFailed=true;setStatus()}};
+})();
 
-// 기존 표시 지표 select에 선택 항목을 채웁니다.
-metricSelect = document.getElementById('detailMapMetricSelect');
-
-if (!metricSelect) {
-    throw new Error('표시 지표 선택창을 확인해주세요.');
-}
-
-metricSelect.replaceChildren();
-
-Object.entries(metrics).forEach(([key, metric]) => {
-    metricSelect.add(
-        new Option(metric.label + ' (' + metric.unit + ')', key)
-    );
-});
-
-metricSelect.value = metricKey;
-
-// 지표 변경 시 선택한 동과 지도 위치는 유지합니다.
-onMetricChange = () => {
-    const nextKey = metricSelect.value;
-
-    if (!Object.prototype.hasOwnProperty.call(metrics, nextKey)) {
-        return;
-    }
-
-    metricKey = nextKey;
-
-    updateBins();
-    paint();
-    renderMetricLegend();
-
-    if (selected) {
-        summary.replaceChildren(makeCard(selected));
-        infoWindow.setContent(makeCard(selected));
-    }
-};
-
-metricSelect.addEventListener('change', onMetricChange);
-renderMetricLegend();
-        dongSelect.replaceChildren(new Option('동구 전체', ''));
-
-        DONG_ORDER.forEach(name => {
-            dongSelect.add(new Option(name, name));
-        });
-
-        onDongChange = () => selectDong(dongSelect.value);
-        dongSelect.addEventListener('change', onDongChange);
-
-        // 지도 클릭
-        listeners.push(
-            naver.maps.Event.addListener(layer, 'click', event => {
-                selectDong(
-                    event.feature.getProperty('dong_key'),
-                    event.coord
-                );
-            })
-        );
-
-        // 마우스가 올라간 경계 강조
-        listeners.push(
-            naver.maps.Event.addListener(layer, 'mouseover', event => {
-                hovered = event.feature.getProperty('dong_key');
-                paint();
-            })
-        );
-
-        // 마우스가 떠나도 선택한 동의 강조는 유지합니다.
-        listeners.push(
-            naver.maps.Event.addListener(layer, 'mouseout', event => {
-                if (hovered === event.feature.getProperty('dong_key')) {
-                    hovered = '';
-                }
-                paint();
-            })
-        );
-
-        paint();
-
-        summary.textContent =
-            '지도 또는 행정동 목록에서 지역을 선택해주세요.';
-
-        dongSelect.disabled = false;
-        metricSelect.disabled = false;
-        
-        // STEP 7 TABLE HOOK START
-        if (typeof initDetailTableSync === 'function') {
-            tableSync = initDetailTableSync(selectDong);
-        if (tableSync) tableSync.sync(selected);
-        }
-        // STEP 7 TABLE HOOK END
-        
-        portalElderLayer = layer;
-
-    } catch (error) {
-        // 연결 실패 시 추가한 이벤트를 정리하고 경계 스타일을 복원합니다.
-        listeners.forEach(listener => {
-            naver.maps.Event.removeListener(listener);
-        });
-
-        if (dongSelect) {
-            if (onDongChange) {
-                dongSelect.removeEventListener('change', onDongChange);
-            }
-            dongSelect.disabled = true;
-        }
-        if (metricSelect) {
-            if (onMetricChange) {
-                metricSelect.removeEventListener('change', onMetricChange);
-    }
-
-    metricSelect.disabled = true;
-        }
-        if (tableSync) tableSync.dispose(); // STEP 7
-        if (infoWindow) infoWindow.close();
-
-        layer.setStyle(originalStyle);
-
-        const summary = document.getElementById('detailMapSummary');
-        if (summary) {
-            summary.textContent =
-                '지표 연결에 실패했습니다. 기존 표에서 확인해주세요.';
-        }
-
-        console.warn('고령인구 지도 연결 실패:', error.message);
-    }
-}
 </script>
-<!-- STEP 5 ELDER SCRIPT END -->
     <!-- STEP 7 TABLE SCRIPT START -->
 <script>
 function initDetailTableSync(onSelect) {
@@ -6112,81 +5311,6 @@ function initDetailTableSync(onSelect) {
 }
 </script>
 <!-- STEP 7 TABLE SCRIPT END -->
-    <!-- MAP VIEW FIX SCRIPT START -->
-<script>
-(function () {
-    const wrap = document.querySelector(
-        '#section-tab3 .portal-gis-map-wrap'
-    );
 
-    if (!wrap) return;
-
-    let lastWidth = 0;
-    let lastHeight = 0;
-    let frame = 0;
-
-    function refreshMapSize() {
-        const width = wrap.clientWidth;
-        const height = wrap.clientHeight;
-
-        // 숨겨진 탭에서는 지도 크기를 변경하지 않습니다.
-        if (!width || !height) return;
-
-        // 크기가 같으면 반복 실행하지 않습니다.
-        if (width === lastWidth && height === lastHeight) return;
-
-        lastWidth = width;
-        lastHeight = height;
-
-        window.cancelAnimationFrame(frame);
-
-        frame = window.requestAnimationFrame(function () {
-            if (!portalDetailMap ||
-                !wrap.clientWidth ||
-                !wrap.clientHeight) {
-                return;
-            }
-
-            // 기존 경계 맞춤 함수를 다시 실행하도록 표시합니다.
-            if (portalBoundaryBounds) {
-                portalBoundaryNeedsFit = true;
-            }
-
-            // 기존 지도 크기 조정 및 경계 처리 함수를 사용합니다.
-            initDetailMap();
-        });
-    }
-
-    if (typeof window.ResizeObserver === 'function') {
-        const observer = new window.ResizeObserver(refreshMapSize);
-        observer.observe(wrap);
-    } else {
-        window.addEventListener('resize', refreshMapSize);
-    }
-
-    refreshMapSize();
-})();
-</script>
-<!-- MAP VIEW FIX SCRIPT END -->
-    <!-- STEP 12 FILTER SCRIPT START -->
-<script>
-(function () {
-    const filters = document.getElementById('detailMapFilters');
-    if (!filters) return;
-
-    const smallScreen = window.matchMedia('(max-width: 1023px)');
-
-    function applyFilterLayout() {
-        // PC: 펼침 / 태블릿·모바일: 접힘
-        filters.open = !smallScreen.matches;
-    }
-
-    applyFilterLayout();
-
-    // 화면이 기준 너비를 넘나들 때만 기본 배치를 갱신
-    smallScreen.addEventListener('change', applyFilterLayout);
-})();
-</script>
-<!-- STEP 12 FILTER SCRIPT END -->
 </body>
 </html>
