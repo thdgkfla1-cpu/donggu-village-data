@@ -384,235 +384,44 @@
 #diaryYears{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 
-<!-- STEP 10 STYLE START: 민원 분석 및 AI 제안 -->
-<style id="portal-complaint-style">
-    /* 민원 탭에만 적용 */
-    #section-tab4 {
-        min-width: 0;
-    }
-
-    #section-tab4 > .grid {
-        gap: 20px;
-        min-width: 0;
-    }
-
-    #section-tab4 > .grid > div,
-    #section-tab4 > .bg-white {
-        min-width: 0;
-        padding: 20px;
-        border-radius: 14px;
-    }
-
-    /* 출처 안내 */
-    #section-tab4 > div:first-child > span {
-        max-width: 100%;
-        line-height: 1.6;
-        overflow-wrap: anywhere;
-        box-shadow: none;
-    }
-
-    /* 총 민원·해결·미해결 현황 카드 */
-    #section-tab4 > .grid:nth-child(2) > div {
-        align-items: flex-start;
-        gap: 6px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    #section-tab4 > .grid:nth-child(2) > div > div {
-        margin-bottom: 0;
-        white-space: normal;
-        line-height: 1.5;
-    }
-
-    #section-tab4 > .grid:nth-child(2) > div > p {
-        font-size: 32px;
-        line-height: 1.2;
-        font-variant-numeric: tabular-nums;
-    }
-
-    /* 카테고리 분포와 행정동별 표 */
-    #section-tab4 > .grid:nth-child(3) {
-        align-items: start;
-    }
-
-    #section-tab4 h3 {
-        min-width: 0;
-        font-size: 18px;
-        line-height: 1.5;
-        overflow-wrap: anywhere;
-    }
-
-    #section-tab4 h3 > i {
-        flex-shrink: 0;
-    }
-
-    /* 표는 화면 밖으로 밀리지 않고 내부에서 가로스크롤 */
-    #section-tab4 .overflow-x-auto {
-        max-width: 100%;
-        border-color: #dce4ec;
-        border-radius: 10px;
-        box-shadow: none;
-    }
-
-    #section-tab4 table {
-        min-width: 760px;
-        font-variant-numeric: tabular-nums;
-    }
-
-    /* 가로스크롤 중에도 행정동 이름 유지 */
-    #section-tab4 table th:first-child,
-    #section-tab4 table td:first-child {
-        position: sticky;
-        left: 0;
-        z-index: 1;
-        background-color: #ffffff;
-        box-shadow: 1px 0 0 #e2e8f0;
-    }
-
-    #section-tab4 table thead th:first-child,
-    #section-tab4 table tbody tr:last-child td:first-child {
-        background-color: #f1f5f9;
-    }
-
-    /* AI 분석 제목 아래에 지역 선택창 배치 */
-    #section-tab4 > .bg-white > div:first-child {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding-bottom: 16px;
-        margin-bottom: 20px;
-        border-bottom-color: #e2e8f0;
-    }
-
-    #section-tab4 #complaintSelect {
-        width: 100%;
-        max-width: 320px;
-        min-height: 46px;
-        background-color: #ffffff;
-        border-color: #cbd5e1;
-        color: #334155;
-        font-size: 15px;
-    }
-
-    /* 민원 아코디언 */
-    #section-tab4 #accordionContainer {
-        margin-bottom: 28px;
-    }
-
-    #section-tab4 #accordionContainer > div {
-        border-color: #dce4ec;
-        border-radius: 10px;
-        box-shadow: none;
-    }
-
-    #section-tab4 #accordionContainer > div > button {
-        min-height: 52px;
-        padding: 16px;
-        gap: 12px;
-        background-color: #f8fafc;
-    }
-
-    #section-tab4 #accordionContainer > div > button:hover {
-        background-color: #eff6ff;
-    }
-
-    #section-tab4 #accordionContainer > div > button > div {
-        min-width: 0;
-        padding-right: 0;
-        align-items: flex-start;
-    }
-
-    /* 긴 카테고리명과 제목의 넘침 방지 */
-    #section-tab4 #accordionContainer > div > button > div > span {
-        max-width: 100%;
-        white-space: normal;
-        overflow-wrap: anywhere;
-        line-height: 1.6;
-    }
-
-    /*
-     * hidden/display 속성은 변경하지 않습니다.
-     * 기존 아코디언 열기·닫기 기능 유지.
-     */
-    #section-tab4 .accordion-content {
-        padding: 20px;
-    }
-
-    #section-tab4 .accordion-content .grid > div,
-    #section-tab4 .accordion-content .flex > p {
-        min-width: 0;
-    }
-
-    #section-tab4 .accordion-content p {
-        line-height: 1.8;
-        overflow-wrap: anywhere;
-    }
-
-    /* 전체 민원 목록 */
-    #section-tab4 #rawComplaintsContainer {
-        padding-left: 0;
-    }
-
-    #section-tab4 #rawComplaintsContainer > li {
-        min-width: 0;
-        line-height: 1.8;
-        list-style-position: inside;
-    }
-
-    #section-tab4 #rawComplaintsContainer > li > div {
-        min-width: 0;
-        line-height: 1.8;
-        overflow-wrap: anywhere;
-    }
-
-    /* 제기자 배지가 긴 경우에도 카드 안에서 줄바꿈 */
-    #section-tab4 #rawComplaintsContainer > li > div:first-child > span:last-child {
-        max-width: 100%;
-        white-space: normal;
-        overflow-wrap: anywhere;
-    }
-
-    @media (max-width: 767px) {
-        #section-tab4 > .grid {
-            gap: 12px;
-        }
-
-        #section-tab4 > .grid > div,
-        #section-tab4 > .bg-white {
-            padding: 16px;
-        }
-
-        /* 모바일 현황 카드는 가로형으로 간결하게 */
-        #section-tab4 > .grid:nth-child(2) > div {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        #section-tab4 > .grid:nth-child(2) > div > p {
-            font-size: 28px;
-        }
-
-        #section-tab4 h3 {
-            font-size: 16px;
-        }
-
-        #section-tab4 #complaintSelect {
-            max-width: none;
-        }
-
-        #section-tab4 #accordionContainer > div > button {
-            padding: 14px;
-        }
-
-        #section-tab4 .accordion-content {
-            padding: 14px;
-        }
-    }
+<style>
+#section-tab4{max-width:1160px;margin-inline:auto;color:#25372f;line-height:1.65;font-size:17px;overflow-wrap:anywhere}
+#section-tab4 [hidden]{display:none!important}
+.issue-head h2{font-size:clamp(24px,3vw,32px);font-weight:800}.issue-kicker{color:#68533d;font-size:15px;font-weight:700}
+.issue-totals{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;border-block:1px solid #9bafa1;background:#eff3ed}
+.issue-totals div{padding:10px clamp(7px,2vw,24px)}.issue-totals strong{display:block;color:#224935;font-size:clamp(24px,3vw,34px);line-height:1.3}
+.issue-totals div+div{border-left:1px solid #c8d3c9}.issue-spread{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:16px}
+.issue-sheet{min-width:0;padding:clamp(15px,2vw,28px);margin-bottom:16px;background:#fffef9;border:1px solid #bcc9bf;border-top:3px solid #56725f}
+.issue-sheet h3{font-size:clamp(21px,2.3vw,26px);font-weight:800;color:#243f30}
+#section-tab4 :is(a,button,select,summary):focus-visible{outline:3px solid #955020;outline-offset:2px}
+#section-tab4 :is(h3,select)[id]{scroll-margin-top:10rem}
+.issue-sheet :is(a,summary),.issue-related button{color:#29583e;text-decoration:underline;text-underline-offset:4px}
+.issue-sheet> a,.issue-sheet summary,.issue-picker nav a,.issue-related button{display:inline-flex;align-items:center;min-height:48px;padding:5px 3px}
+.issue-sheet details>summary{cursor:pointer;display:list-item;align-content:center}.issue-sheet details p{font-size:15px}
+.issue-picker label,.issue-related strong{display:block;font-weight:700;margin-top:14px}#section-tab4 #complaintSelect{width:100%;min-height:48px;font-size:17px}
+#issueDong{font-size:22px;font-weight:800;margin-top:14px}
+#issueDifference{padding:8px 12px;margin-top:8px;background:#fcf3df;border-left:3px solid #a76b26;color:#553f22}
+.issue-picker nav,.issue-related{margin-top:10px;border-top:1px solid #cad6cb}
+.issue-picker nav{display:grid}.issue-picker nav a{justify-content:space-between;border-bottom:1px solid #dde4dc}.issue-picker nav a::after{content:'↓';margin-left:5px}
+.issue-related button{margin-right:12px}#issueMap{background:#f3f6ef;padding:8px;margin-top:6px}
+#issueMap svg{width:100%;max-height:330px;display:block}#issueMap [data-dong],#issueMap [data-dong-label]{cursor:pointer}
+#issueLegend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:16px;margin-top:8px}#issueLegend i{display:inline-block;width:1em;height:1em;border:1px solid #51675a;vertical-align:-.1em;margin-right:4px}
+.issue-caption{font-size:16px;color:#435849}
+#rawComplaintsContainer li,.issue-case{padding:14px 0;border-bottom:1px solid #cad4c8}
+#rawComplaintsContainer li span{display:block;white-space:pre-wrap}#rawComplaintsContainer li span:first-child{font-weight:700}
+.issue-case>button{width:100%;text-align:left;min-height:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px}
+.issue-case>button small{grid-column:1/-1;color:#526955;font-size:15px}.issue-case>button b{font-size:18px}
+.issue-case>button span{color:#29583e;text-decoration:underline}.issue-case h4{font-size:19px;font-weight:bold;margin-top:14px}
+.issue-case dl{margin:6px 0}.issue-case dt{font-weight:700;color:#395a43;margin-top:12px}.issue-case dd,.issue-case li{line-height:1.8}
+.issue-proposal{padding:14px clamp(10px,2vw,22px);margin-top:18px;border-left:4px solid #996b48;background:#f7f2e9}
+.issue-proposal ol{padding-left:1.5em;list-style:decimal}.issue-proposal li+li{margin-top:6px}
+.issue-types{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 0}.issue-types li{border-bottom:2px solid #bfcec1}
+.issue-types b{margin-left:.4em}.issue-scroll{overflow:auto;margin-top:10px}.issue-scroll table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;color:#243e2f}
+.issue-scroll :is(th,td){padding:6px 10px;border-bottom:1px solid #c3cec3;text-align:right}.issue-scroll thead th,.issue-scroll tfoot th{background:#e7eee5}
+.issue-scroll tr>:first-child{position:sticky;left:0;text-align:left;background:#f9faf3}.issue-scroll button{min-height:48px;color:#22563d;text-decoration:underline}
+@media(max-width:820px){.issue-spread{grid-template-columns:minmax(0,1fr)}#issueMap svg{max-height:300px}#section-tab4 :is(h3,select)[id]{scroll-margin-top:1rem}}
+@media(max-width:440px){.issue-totals{font-size:15px}.issue-totals div{padding:8px 5px}.issue-related button{display:flex}.issue-case>button{grid-template-columns:minmax(0,1fr)}}
 </style>
-<!-- STEP 10 STYLE END: 민원 분석 및 AI 제안 -->
 
 <!-- 공통 진입 및 탐색 -->
 <style id="portal-shell-style">
@@ -898,7 +707,7 @@
                 <div class="diary-pick"><label for="reportSelect">기록을 볼 행정동</label><select id="reportSelect"></select></div>
             </header>
             <nav class="diary-links" aria-label="선택한 동의 기록 바로가기">
-                <a href="#diaryAgendas">마을의제</a><a href="#diaryReport">종합 분석 리포트</a><button id="diaryMap" type="button">이 동의 지도·통계 →</button>
+                <a href="#diaryAgendas">마을의제</a><a href="#diaryReport">종합 분석 리포트</a><button type="button" onclick="enterIssueBook(document.getElementById('reportSelect').value)">이 동의 민원 보기 →</button><button id="diaryMap" type="button">이 동의 지도·통계 →</button>
             </nav>
             <article class="diary-page" aria-labelledby="diaryAgendas">
                 <p class="diary-kicker">첫째 기록 · 마을의제</p><h3 id="diaryAgendas" tabindex="-1">5개년도 마을의제 심층 분석</h3>
@@ -974,7 +783,7 @@
     <section class="atlas-reading" aria-labelledby="atlasStatsTitle">
       <h3 id="atlasStatsTitle" tabindex="-1" aria-live="polite">동구 전체 지표</h3>
       <p>일람표와 같은 값입니다. 항목마다 단위와 기준시점이 다릅니다.</p>
-      <div class="atlas-tools"><button type="button" id="atlasDongBack">행정동 다시 선택</button><button type="button" id="atlasCompare" hidden>이 동을 비교에 추가</button><button type="button" id="atlasReport" hidden>이 동의 리포트·의제</button></div>
+      <div class="atlas-tools"><button type="button" id="atlasDongBack">행정동 다시 선택</button><button type="button" id="atlasCompare" hidden>이 동을 비교에 추가</button><button type="button" id="atlasReport" hidden>이 동의 리포트·의제</button><button type="button" id="atlasIssues" hidden>이 동의 민원 보기</button></div>
       <div id="detailMapSummary"></div>
     </section>
   </div>
@@ -1031,184 +840,59 @@
             </div>
         </section>
         <!-- Tab 4: 민원 분석 및 AI 해결 제안 -->
-        <section id="section-tab4" class="hidden space-y-6">
-            
-            <!-- [신규 추가] 데이터 출처 안내 문구 (우측 정렬 뱃지 스타일) -->
-            <div class="flex justify-end -mb-2">
-                <span class="text-[12px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-lg shadow-sm tracking-tight">
-                    <i class="fa-solid fa-circle-info mr-1"></i> ※ 전남광주통합특별시 동구 의회 회의록 기반 데이터 추출
-                </span>
-            </div>
-
-           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200 flex flex-col items-center justify-center shadow-inner">
-                        <div class="text-gray-500 font-bold mb-2 text-sm flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-users"></i> 총 민원 건수</div>
-                        <p class="text-4xl font-black text-indigo-600 whitespace-nowrap">141<span class="text-lg text-indigo-400 ml-1">건</span></p>
-                    </div>
-                    <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-100 flex flex-col items-center justify-center shadow-inner">
-                        <div class="text-emerald-700 font-bold mb-2 text-sm flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-check-circle"></i> 해결 완료</div>
-                        <p class="text-4xl font-black text-emerald-600 whitespace-nowrap">25<span class="text-lg text-emerald-400 ml-1">건</span></p>
-                    </div>
-                    <div class="bg-rose-50 p-6 rounded-2xl border border-rose-100 flex flex-col items-center justify-center shadow-inner">
-                        <div class="text-rose-700 font-bold mb-2 text-sm flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-circle-exclamation"></i> 미해결 / 진행 중</div>
-                        <p class="text-4xl font-black text-rose-600 whitespace-nowrap">116<span class="text-lg text-rose-400 ml-1">건</span></p>
-                    </div>
-                </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                    <h3 class="text-lg font-black text-gray-800 mb-5 flex items-center gap-2"><i class="fa-solid fa-chart-bar text-blue-500"></i> 카테고리별 분포 (TOP 5)</h3>
-                    <div class="space-y-5">
-                        <div>
-                            <div class="flex justify-between text-sm font-bold text-gray-700 mb-1.5"><span>교통/주차</span><span class="text-indigo-600">41건</span></div>
-                            <div class="w-full bg-gray-100 rounded-full h-2.5 shadow-inner"><div class="bg-indigo-500 h-2.5 rounded-full" style="width: 29.07%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm font-bold text-gray-700 mb-1.5"><span>주거/안전</span><span class="text-rose-600">40건</span></div>
-                            <div class="w-full bg-gray-100 rounded-full h-2.5 shadow-inner"><div class="bg-rose-500 h-2.5 rounded-full" style="width: 28.36%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm font-bold text-gray-700 mb-1.5"><span>문화/환경</span><span class="text-emerald-600">35건</span></div>
-                            <div class="w-full bg-gray-100 rounded-full h-2.5 shadow-inner"><div class="bg-emerald-500 h-2.5 rounded-full" style="width: 24.82%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm font-bold text-gray-700 mb-1.5"><span>복지/보건</span><span class="text-amber-600">19건</span></div>
-                            <div class="w-full bg-gray-100 rounded-full h-2.5 shadow-inner"><div class="bg-amber-500 h-2.5 rounded-full" style="width: 13.47%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm font-bold text-gray-700 mb-1.5"><span>상권/경제</span><span class="text-blue-600">6건</span></div>
-                            <div class="w-full bg-gray-100 rounded-full h-2.5 shadow-inner"><div class="bg-blue-500 h-2.5 rounded-full" style="width: 4.25%"></div></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-8 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                    <!-- [수정됨] 표 스크롤 영역: 카테고리 숫자 반영 및 1순위 대표 지정 -->
-                    <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
-                        <table class="w-full text-xs md:text-[13.5px] text-center border-collapse whitespace-nowrap">
-                            <thead class="bg-gray-50/80 border-b-2 border-gray-300">
-                                <tr>
-                                    <th class="p-3 font-black text-gray-800 border-r border-gray-200">행정동</th>
-                                    <th class="p-3 font-black text-gray-800">총 민원</th>
-                                    <th class="p-3 font-black text-emerald-700">해결</th>
-                                    <th class="p-3 font-black text-rose-700 border-r border-gray-200">미해결</th>
-                                    <th class="p-3 font-black text-gray-800 border-r border-gray-200">최다 발생 (1순위)</th>
-                                    <th class="p-3 font-bold text-indigo-700 text-xs">교통/주차</th>
-                                    <th class="p-3 font-bold text-rose-700 text-xs">주거/안전</th>
-                                    <th class="p-3 font-bold text-blue-700 text-xs">상권/경제</th>
-                                    <th class="p-3 font-bold text-amber-700 text-xs">복지/보건</th>
-                                    <th class="p-3 font-bold text-emerald-700 text-xs">문화/환경</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200 bg-white">
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">충장동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">10</td><td class="p-2.5 text-emerald-600 font-bold">1</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">9</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-blue-50 text-blue-700 border border-blue-100 px-2 py-1 rounded text-xs font-bold">상권/경제</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">2</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 font-bold text-gray-700">2</td><td class="p-2.5 font-bold text-gray-700">3</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">동명동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">14</td><td class="p-2.5 text-emerald-600 font-bold">4</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">10</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-1 rounded text-xs font-bold">문화/환경</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 font-bold text-gray-700">7</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">계림1동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">13</td><td class="p-2.5 text-emerald-600 font-bold">4</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">9</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-rose-50 text-rose-700 border border-rose-100 px-2 py-1 rounded text-xs font-bold">주거/안전</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">2</td><td class="p-2.5 font-bold text-gray-700">6</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">2</td><td class="p-2.5 font-bold text-gray-700">3</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">계림2동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">10</td><td class="p-2.5 text-emerald-600 font-bold">2</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">8</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-rose-50 text-rose-700 border border-rose-100 px-2 py-1 rounded text-xs font-bold">주거/안전</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 font-bold text-gray-700">4</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">2</td><td class="p-2.5 font-bold text-gray-700">3</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">산수1동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">11</td><td class="p-2.5 text-emerald-600 font-bold">2</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">9</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-rose-50 text-rose-700 border border-rose-100 px-2 py-1 rounded text-xs font-bold">주거/안전</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 font-bold text-gray-700">4</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 font-bold text-gray-700">3</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">산수2동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">10</td><td class="p-2.5 text-emerald-600 font-bold">2</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">8</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-rose-50 text-rose-700 border border-rose-100 px-2 py-1 rounded text-xs font-bold">주거/안전</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 font-bold text-gray-700">4</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 font-bold text-gray-700">2</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">지산1동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">7</td><td class="p-2.5 text-emerald-600 font-bold">1</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">6</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-rose-50 text-rose-700 border border-rose-100 px-2 py-1 rounded text-xs font-bold">주거/안전</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 font-bold text-gray-700">4</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">2</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">지산2동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">11</td><td class="p-2.5 text-emerald-600 font-bold">1</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">10</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-1 rounded text-xs font-bold">문화/환경</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">4</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 font-bold text-gray-700">6</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">서남동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">10</td><td class="p-2.5 text-emerald-600 font-bold">1</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">9</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-1 rounded text-xs font-bold">교통/주차</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">1</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">학동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">12</td><td class="p-2.5 text-emerald-600 font-bold">2</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">10</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-rose-50 text-rose-700 border border-rose-100 px-2 py-1 rounded text-xs font-bold">주거/안전</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 font-bold text-gray-700">5</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">2</td><td class="p-2.5 font-bold text-gray-700">2</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">학운동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">11</td><td class="p-2.5 text-emerald-600 font-bold">3</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">8</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-1 rounded text-xs font-bold">교통/주차</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">5</td><td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 font-bold text-gray-700">2</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">지원1동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">11</td><td class="p-2.5 text-emerald-600 font-bold">1</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">10</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-amber-50 text-amber-700 border border-amber-100 px-2 py-1 rounded text-xs font-bold">복지/보건</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">2</td><td class="p-2.5 font-bold text-gray-700">3</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">5</td><td class="p-2.5 font-bold text-gray-700">1</td>
-                                </tr>
-                                <tr class="hover:bg-gray-50 transition-colors">
-                                    <td class="p-2.5 font-bold text-gray-800 border-r border-gray-200">지원2동</td>
-                                    <td class="p-2.5 font-bold text-gray-700">11</td><td class="p-2.5 text-emerald-600 font-bold">1</td><td class="p-2.5 text-rose-600 font-bold border-r border-gray-200">10</td>
-                                    <td class="p-2.5 text-center border-r border-gray-200"><span class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-1 rounded text-xs font-bold">교통/주차</span></td>
-                                    <td class="p-2.5 font-bold text-gray-700">9</td><td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 text-gray-300">0</td><td class="p-2.5 font-bold text-gray-700">1</td><td class="p-2.5 text-gray-300">0</td>
-                                </tr>
-                                <!-- 합계 라인 -->
-                                <tr class="bg-gray-100/60 border-t-2 border-gray-300">
-                                    <td class="p-3 font-black text-gray-900 border-r border-gray-200">전체 합계</td>
-                                    <td class="p-3 font-black text-gray-900">141</td><td class="p-3 font-black text-emerald-700">25</td><td class="p-3 font-black text-rose-700 border-r border-gray-200">116</td>
-                                    <td class="p-3 text-center border-r border-gray-200 text-gray-400 font-bold">-</td>
-                                    <td class="p-3 font-black text-indigo-700">41</td><td class="p-3 font-black text-rose-700">40</td><td class="p-3 font-black text-blue-700">6</td><td class="p-3 font-black text-amber-700">19</td><td class="p-3 font-black text-emerald-700">35</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b pb-4 gap-4">
-                    <h3 class="text-xl font-black text-gray-800 flex items-center gap-2"><i class="fa-solid fa-robot text-purple-600"></i> 미해결 민원 분석 & AI 실무 해결 제안</h3>
-                    <select id="complaintSelect" class="w-full md:w-64 p-3 border border-purple-200 rounded-xl font-bold bg-purple-50 text-purple-900 focus:ring-2 focus:ring-purple-500 outline-none shadow-sm cursor-pointer" onchange="renderComplaints(this.value)">
-                        <!-- Options generated by JS -->
-                    </select>
-                </div>
-                <div id="accordionContainer" class="space-y-4 mb-10">
-                    <!-- JS rendering -->
-                </div>
-                
-                <h3 class="text-lg font-black text-gray-800 mb-4 border-b pb-2 flex items-center gap-2"><i class="fa-solid fa-list-ul text-gray-500"></i> 전체 민원 발생 리스트 (100% 무편집본)</h3>
-                <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 text-[13.5px] text-gray-700 leading-relaxed">
-                    <ul id="rawComplaintsContainer" class="space-y-3 list-disc pl-5">
-                        <!-- JS rendering -->
-                    </ul>
-                </div>
-            </div>
+        <section id="section-tab4" class="hidden" aria-labelledby="issueTitle">
+          <header class="issue-head"><p class="issue-kicker">마을 현안 기록부</p><h2 id="issueTitle" tabindex="-1">민원 분석 및 AI 제안</h2>
+            <p>동구의회 회의록에서 추출한 민원입니다. 동구청 전체 민원 접수 통계와는 범위가 다릅니다.</p></header>
+          <div class="issue-totals" aria-label="동구 전체 집계"><div>전체 민원<strong>141건</strong></div><div>해결 완료<strong>25건</strong></div><div>미해결/진행 중<strong>116건</strong></div></div>
+          <div class="issue-spread">
+            <section class="issue-sheet issue-picker"><p class="issue-kicker">행정동별 기록</p><h3>우리 동의 민원 살펴보기</h3>
+              <label for="complaintSelect">행정동 선택</label><select id="complaintSelect" onchange="renderComplaints(this.value)"></select>
+              <div aria-live="polite" aria-atomic="true"><h4 id="issueDong"></h4><p id="issueCounts"></p><p id="issueDifference" hidden></p></div>
+              <nav aria-label="민원 기록 바로가기"><a href="#issueRaw" id="issueRawLink">전체 민원 목록</a><a href="#issueNotes" id="issueNotesLink">미해결 민원·AI 제안</a><a href="#issueTableTitle">13개 동 집계표</a></nav>
+              <div class="issue-related"><strong>같은 동의 마을데이터</strong><button type="button" id="issueDiary">리포트·의제 보기 →</button><button type="button" id="issueAtlas">지도·통계 보기 →</button></div>
+            </section>
+            <figure class="issue-sheet issue-map"><figcaption><p class="issue-kicker">동구 전체 · 행정동 단위</p><h3>회의록 민원 분포</h3></figcaption>
+              <div id="issueMap" aria-label="행정동별 집계 경계도">경계를 불러오는 중입니다.</div>
+              <div id="issueLegend" aria-label="지도 범례"></div><p class="issue-caption">색은 집계표의 총 민원 건수입니다. 경계나 동 이름을 누르면 해당 동의 기록을 봅니다.</p>
+              <details><summary>경계 출처</summary><p>경계 자료: 2026.07.01 버전 · 원자료:
+    <a href="https://sgis.kostat.go.kr"
+       target="_blank" rel="noopener noreferrer"
+       class="underline">통계청 SGIS</a>
+    (<a href="https://www.kogl.or.kr/info/licenseType1.do"
+        target="_blank" rel="noopener noreferrer"
+        class="underline">공공누리 제1유형</a>)
+    · 가공:
+    <a href="https://github.com/vuski/admdongkor"
+       target="_blank" rel="noopener noreferrer"
+       class="underline">vuski/admdongkor</a>
+    (<a href="https://creativecommons.org/licenses/by/4.0/"
+        target="_blank" rel="noopener noreferrer"
+        class="underline">CC BY 4.0</a>)<br>
+    본 화면에서는 동구 경계를 추출하고 연결용 이름을 추가했습니다.
+    경계 좌표는 변경하지 않았습니다.</p></details></figure>
+          </div>
+          <article class="issue-sheet"><p class="issue-kicker">회의록 기록</p><h3 id="issueRaw" tabindex="-1">전체 민원 목록</h3><ul id="rawComplaintsContainer"></ul>
+            <a href="#complaintSelect">다른 동 선택 ↑</a></article>
+          <article class="issue-sheet"><p class="issue-kicker">정책 검토 노트</p><h3 id="issueNotes" tabindex="-1">미해결 민원과 AI 실무 제안</h3>
+            <p>민원을 펼치면 회의록에 정리된 내용과 기존에 작성된 AI 제안을 구분해 볼 수 있습니다. 제안은 확정된 행정 조치가 아닙니다.</p>
+            <div id="accordionContainer"></div><a href="#complaintSelect">다른 동 선택 ↑</a></article>
+          <article class="issue-sheet"><p class="issue-kicker">동구 전체 · 집계표 기준</p><h3 id="issueTableTitle" tabindex="-1">13개 동 민원 집계와 유형별 분포</h3>
+            <ul class="issue-types"><li>교통/주차<b>41건</b></li><li>주거/안전<b>40건</b></li><li>문화/환경<b>35건</b></li><li>복지/보건<b>19건</b></li><li>상권/경제<b>6건</b></li></ul><p>표에서 동 이름을 누르면 그 동의 기록으로 이동합니다.</p>
+            <div class="issue-scroll" role="region" tabindex="0" aria-label="행정동별 민원 집계표, 가로 스크롤 가능"><table id="issueTable"><thead><tr><th scope="col">행정동</th><th scope="col">총 민원</th><th scope="col">해결</th><th scope="col">미해결</th><th scope="col">최다 발생 (1순위)</th><th scope="col">교통/주차</th><th scope="col">주거/안전</th><th scope="col">상권/경제</th><th scope="col">복지/보건</th><th scope="col">문화/환경</th></tr></thead><tbody>
+<tr><th scope="row"><button type="button" data-name="충장동">충장동</button></th><td>10</td><td>1</td><td>9</td><td>상권/경제</td><td>2</td><td>0</td><td>3</td><td>2</td><td>3</td></tr>
+<tr><th scope="row"><button type="button" data-name="동명동">동명동</button></th><td>14</td><td>4</td><td>10</td><td>문화/환경</td><td>3</td><td>3</td><td>0</td><td>1</td><td>7</td></tr>
+<tr><th scope="row"><button type="button" data-name="계림1동">계림1동</button></th><td>13</td><td>4</td><td>9</td><td>주거/안전</td><td>2</td><td>6</td><td>0</td><td>2</td><td>3</td></tr>
+<tr><th scope="row"><button type="button" data-name="계림2동">계림2동</button></th><td>10</td><td>2</td><td>8</td><td>주거/안전</td><td>1</td><td>4</td><td>0</td><td>2</td><td>3</td></tr>
+<tr><th scope="row"><button type="button" data-name="산수1동">산수1동</button></th><td>11</td><td>2</td><td>9</td><td>주거/안전</td><td>3</td><td>4</td><td>0</td><td>1</td><td>3</td></tr>
+<tr><th scope="row"><button type="button" data-name="산수2동">산수2동</button></th><td>10</td><td>2</td><td>8</td><td>주거/안전</td><td>3</td><td>4</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><th scope="row"><button type="button" data-name="지산1동">지산1동</button></th><td>7</td><td>1</td><td>6</td><td>주거/안전</td><td>1</td><td>4</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><th scope="row"><button type="button" data-name="지산2동">지산2동</button></th><td>11</td><td>1</td><td>10</td><td>문화/환경</td><td>4</td><td>0</td><td>0</td><td>1</td><td>6</td></tr>
+<tr><th scope="row"><button type="button" data-name="서남동">서남동</button></th><td>10</td><td>1</td><td>9</td><td>교통/주차</td><td>3</td><td>3</td><td>3</td><td>0</td><td>1</td></tr>
+<tr><th scope="row"><button type="button" data-name="학동">학동</button></th><td>12</td><td>2</td><td>10</td><td>주거/안전</td><td>3</td><td>5</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><th scope="row"><button type="button" data-name="학운동">학운동</button></th><td>11</td><td>3</td><td>8</td><td>교통/주차</td><td>5</td><td>3</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><th scope="row"><button type="button" data-name="지원1동">지원1동</button></th><td>11</td><td>1</td><td>10</td><td>복지/보건</td><td>2</td><td>3</td><td>0</td><td>5</td><td>1</td></tr>
+<tr><th scope="row"><button type="button" data-name="지원2동">지원2동</button></th><td>11</td><td>1</td><td>10</td><td>교통/주차</td><td>9</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+</tbody><tfoot><tr><th scope="row">전체 합계</th><td>141</td><td>25</td><td>116</td><td>-</td><td>41</td><td>40</td><td>6</td><td>19</td><td>35</td></tr></tfoot></table></div><a href="#complaintSelect">행정동 선택으로 ↑</a></article>
         </section>
 
     </main>
@@ -2913,194 +2597,106 @@
             }; // complaintsData 객체 종료
 
         // [Tab 4] 분석할 행정동 셀렉트 박스 옵션 생성
+        const issueBands = [
+            {max:9,label:'9건 이하',color:'#d9eadc'}, {max:11,label:'10~11건',color:'#85b99d'},
+            {max:Infinity,label:'12건 이상',color:'#347455'}
+        ];
+        const issueEl = id => document.getElementById(id);
+        const issueRows = () => Array.from(issueEl('issueTable').tBodies[0].rows);
+        let issueMapRequest;
         function populateComplaintSelect() {
-            const select = document.getElementById('complaintSelect');
-            select.innerHTML = '';
-            DONG_ORDER.forEach(dong => {
-                select.options.add(new Option(dong, dong));
-            });
+            issueEl('complaintSelect').replaceChildren(...DONG_ORDER.map(d=>new Option(d,d)));
+            issueEl('issueLegend').replaceChildren(...issueBands.map(b=>{
+                const s=document.createElement('span'),i=document.createElement('i');i.style.background=b.color;s.append(i,b.label);return s;
+            }));
+            issueEl('issueTable').onclick = event => {
+                const b=event.target.closest('button[data-name]');if(b)chooseIssueDong(b.dataset.name,true);
+            };
+            issueEl('issueMap').onclick = event => {
+                const target=event.target.closest('[data-dong],[data-dong-label]');
+                if(target)chooseIssueDong(target.dataset.dong || target.dataset.dongLabel,matchMedia('(max-width:820px)').matches);
+            };
+            issueEl('issueDiary').onclick=()=>leaveIssueBook(true);
+            issueEl('issueAtlas').onclick=()=>leaveIssueBook(false);
         }
 
-        // [Tab 4] 선택된 행정동의 민원 데이터 및 AI 제안 렌더링
+        function chooseIssueDong(name,focus=false) {
+            const menu=issueEl('complaintSelect');if(!DONG_ORDER.includes(name))return;
+            menu.value=name;renderComplaints(name);
+            if(focus)menu.focus();
+        }
+        function enterIssueBook(name) {
+            if (!DONG_ORDER.includes(name)) return;
+            chooseIssueDong(name);enterDashboard('complaint');
+            issueEl('issueTitle').focus({preventScroll:true});
+        }
+        function leaveIssueBook(diary) {
+            const name=issueEl('complaintSelect').value;
+            window.portalAtlas.selectDong(name);enterDashboard('village');
+            if(diary){switchMainTab('tab2');issueEl('diaryTitle').focus({preventScroll:true})}
+            else issueEl('detailMapDongSelect').focus({preventScroll:true});
+        }
+        function paintIssueMap(name) {
+            const map=issueEl('issueMap'),counts=new Map(issueRows().map(r=>[r.cells[0].textContent.trim(),Number(r.cells[1].textContent)]));
+            map.querySelectorAll('path[data-dong]').forEach(p=>{
+                const n=p.dataset.dong,count=counts.get(n),band=issueBands.find(b=>count<=b.max);
+                p.setAttribute('fill',band?.color || '#d9d9d9');p.setAttribute('stroke',n===name?'#3d2516':'#496353');p.setAttribute('stroke-width',n===name?'4':'1.2');
+            });
+            map.querySelectorAll('[data-dong-label]').forEach(g=>{
+                const n=g.dataset.dongLabel,t=g.querySelector('text');
+                t.textContent=(n===name?'✓ ':'')+n;t.setAttribute('fill',n===name?'#382313':'#193d30');
+            });
+        }
+        async function showIssueMap() {
+            const map=issueEl('issueMap');if(issueMapRequest || map.querySelector('svg'))return;
+            try {
+                issueMapRequest=window.portalAtlas.copyBoundaries();
+                const svg=await issueMapRequest;if(!svg)throw new Error();
+                svg.setAttribute('aria-label','행정동별 회의록 민원 건수 분포. 동일한 건수는 아래 집계표에서 확인할 수 있습니다.');
+                map.replaceChildren(svg);paintIssueMap(issueEl('complaintSelect').value);
+            } catch {map.textContent='행정동 경계를 표시할 수 없습니다. 행정동 선택과 집계표에서 같은 기록을 볼 수 있습니다.'}
+            finally {issueMapRequest=null}
+        }
         function renderComplaints(dong) {
-            const container = document.getElementById('accordionContainer');
-            const rawContainer = document.getElementById('rawComplaintsContainer');
-            const data = complaintsData[dong];
-
-            if (!data) {
-                container.innerHTML = '<p class="text-gray-500 text-center py-10 font-bold">해당 동의 민원 데이터가 존재하지 않습니다.</p>';
-                rawContainer.innerHTML = '';
-                return;
+            const data=complaintsData[dong],row=issueRows().find(r=>r.cells[0].textContent.trim()===dong);
+            if(!data || !row)return;
+            const counts=[1,2,3].map(i=>Number(row.cells[i].textContent));
+            issueEl('issueDong').textContent=dong+' 민원 집계';
+            issueEl('issueCounts').textContent='총 '+counts[0]+'건 · 해결 '+counts[1]+'건 · 미해결/진행 중 '+counts[2]+'건';
+            const diff=issueEl('issueDifference'),notes=[];
+            if(counts[0]!==data.rawList.length)notes.push('전체 집계 '+counts[0]+'건 중 민원 목록에 수록된 기록은 '+data.rawList.length+'건입니다.');
+            if(counts[2]!==data.unresolved.length)notes.push('미해결/진행 중 집계 '+counts[2]+'건 중 상세 분석이 수록된 기록은 '+data.unresolved.length+'건입니다.');
+            diff.textContent=notes.join(' ');diff.hidden=!notes.length;
+            for(const [id,label,count] of [['issueRaw','전체 민원 목록',data.rawList.length],['issueNotes','미해결 민원·AI 제안',data.unresolved.length]]){
+                const title=label+' ('+count+'건)';issueEl(id).textContent=dong+' '+title;issueEl(id+'Link').textContent=title;
             }
-
-            // 1. 아코디언 렌더링 (미해결 민원 분석 & AI 제안)
-            let accordionHtml = '';
-            data.unresolved.forEach((item, idx) => {
-                
-                // [가독성 대폭 개선] 마을 주도 방안 텍스트를 Step 카드로 자동 분리하기
-                let villageStepsHtml = '';
-                if (item.ai_village) {
-                    // <br> 기준으로 텍스트를 쪼개서 배열로 만듭니다
-                    const steps = item.ai_village.split('<br>').filter(s => s.trim() !== '');
-                    steps.forEach((step, sIdx) => {
-                        villageStepsHtml += `
-                        <div class="flex gap-2.5 items-start bg-white p-3.5 rounded-lg border border-teal-100 shadow-sm mb-2.5 hover:border-teal-300 transition-colors">
-                            <div class="bg-teal-500 text-white font-black text-[11px] px-2 py-0.5 rounded-md shrink-0 mt-0.5 shadow-sm">
-                                Step ${sIdx + 1}
-                            </div>
-                            <p class="text-teal-950 text-[13.5px] leading-relaxed font-medium break-keep">
-                                ${step.trim()}
-                            </p>
-                        </div>`;
-                    });
-                } else {
-                    villageStepsHtml = `
-                    <div class="flex items-center gap-2 text-teal-600/60 p-4 bg-white rounded-lg border border-teal-50">
-                        <i class="fa-solid fa-pen"></i>
-                        <span class="text-[13px] font-bold">마을 주도 방안 데이터가 아직 입력되지 않았습니다.</span>
-                    </div>`;
-                }
-
-                accordionHtml += `
-                <div class="border border-gray-200 rounded-xl bg-white overflow-hidden shadow-sm transition-shadow hover:shadow-md mb-4">
-                    <!-- 아코디언 제목 버튼 -->
-                    <button class="w-full text-left px-5 py-4 bg-gray-50 hover:bg-gray-100 transition flex justify-between items-start md:items-center focus:outline-none" onclick="toggleAccordion(this)">
-                        <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-3 pr-4">
-                            <span class="bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-md text-xs font-black whitespace-nowrap shadow-sm w-max">${item.category}</span>
-                            <span class="font-bold text-gray-800 text-[15px] leading-snug break-keep">${item.title}</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300 mt-1 md:mt-0 flex-shrink-0"></i>
-                    </button>
-                    
-                    <!-- 아코디언 펼쳐지는 내용 -->
-                    <div class="accordion-content hidden px-5 py-5 border-t border-gray-100 space-y-5 text-sm md:text-[14.5px]">
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50/80 p-4 rounded-lg border border-gray-100">
-                            <div>
-                                <strong class="text-indigo-900 block mb-1.5"><i class="fa-solid fa-user-pen mr-1"></i> 제기자</strong>
-                                <p class="text-gray-700 font-medium break-keep">${item.proposer}</p>
-                            </div>
-                            <div>
-                                <strong class="text-emerald-900 block mb-1.5"><i class="fa-solid fa-location-dot mr-1"></i> 대상지</strong>
-                                <p class="text-gray-700 font-medium break-keep">${item.target}</p>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-white">
-                            <strong class="text-rose-800 block mb-2"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 현황 및 문제점</strong>
-                            <p class="text-gray-700 leading-relaxed font-medium break-keep">
-                                ${item.status.replace(/<br>/g, '<br><span class="block h-2"></span>')}
-                            </p>
-                        </div>
-                        
-                        <div class="bg-white">
-                            <strong class="text-blue-800 block mb-2"><i class="fa-solid fa-bullhorn mr-1"></i> 건의 및 요구사항</strong>
-                            <p class="text-gray-700 leading-relaxed font-medium break-keep">
-                                ${item.request.replace(/<br>/g, '<br><span class="block h-2"></span>')}
-                            </p>
-                        </div>
-                        
-                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 shadow-inner">
-                            <strong class="text-gray-800 block mb-2"><i class="fa-solid fa-clock-rotate-left mr-1"></i> 진행 흐름 및 행정 답변 (시계열)</strong>
-                            <p class="text-gray-600 leading-relaxed text-[13.5px] break-keep">
-                                ${item.flow.replace(/<br>/g, '<br><span class="block h-2"></span>')}
-                            </p>
-                        </div>
-                        
-                        <!-- AI 제안: 관 vs 민 듀얼 레이아웃 -->
-                        <div class="mt-6 pt-5 border-t border-gray-200">
-                            <strong class="text-purple-800 block mb-4 text-[15px] font-black"><i class="fa-solid fa-robot mr-1"></i> AI 맞춤형 듀얼(민·관) 해결 제안</strong>
-                            
-                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                <!-- 좌측: 관(행정) 주도 -->
-                                <div class="space-y-3 bg-white border border-indigo-100 rounded-xl p-4 shadow-sm">
-                                    <div class="flex items-center gap-1.5 mb-2 border-b border-indigo-50 pb-2">
-                                        <i class="fa-solid fa-building-columns text-indigo-500"></i>
-                                        <span class="font-bold text-indigo-900 text-[14px]">관(행정) 주도 실무 제안</span>
-                                    </div>
-                                    
-                                    <div class="bg-emerald-50/60 border border-emerald-100 p-3 rounded-lg">
-                                        <span class="inline-block bg-emerald-500 text-white text-[11px] font-bold px-2 py-0.5 rounded mb-1.5 shadow-sm">단기/임시 조치</span>
-                                        <p class="text-emerald-950 leading-relaxed font-medium break-keep text-[13px]">${item.ai_short}</p>
-                                    </div>
-                                    <div class="bg-blue-50/60 border border-blue-100 p-3 rounded-lg">
-                                        <span class="inline-block bg-blue-500 text-white text-[11px] font-bold px-2 py-0.5 rounded mb-1.5 shadow-sm">중장기/예산 확보</span>
-                                        <p class="text-blue-950 leading-relaxed font-medium break-keep text-[13px]">${item.ai_mid}</p>
-                                    </div>
-                                    <div class="bg-amber-50/60 border border-amber-100 p-3 rounded-lg">
-                                        <span class="inline-block bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded mb-1.5 shadow-sm">갈등 중재안</span>
-                                        <p class="text-amber-950 leading-relaxed font-medium break-keep text-[13px]">${item.ai_conflict}</p>
-                                    </div>
-                                </div>
-
-                                <!-- 우측: 민(마을/주민) 주도 (가독성 향상 스텝 디자인) -->
-                                <div class="bg-teal-50/40 border border-teal-100 rounded-xl p-4 shadow-sm flex flex-col">
-                                    <div class="flex items-center gap-1.5 mb-3 border-b border-teal-100 pb-2">
-                                        <i class="fa-solid fa-people-roof text-teal-600"></i>
-                                        <span class="font-bold text-teal-900 text-[14px]">민(마을/주민자치회) 주도 역할</span>
-                                    </div>
-                                    
-                                    <div class="flex-grow">
-                                        ${villageStepsHtml}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div> <!-- accordion-content 닫기 -->
-                </div> <!-- 전체 카드 닫기 -->
-                `;
-            });
-            container.innerHTML = accordionHtml;
-
-            // 2. 무편집본 리스트 렌더링 (제기자 제목 우측 밀착, 최종상태 모바일 박스 줄바꿈 완벽 호환)
-            let rawHtml = '';
-            data.rawList.forEach(raw => {
-                const match = raw.match(/^(.*?)\(최종상태:\s*(.*?)\)\s*-\s*제기자:\s*(.*)$/);
-                
-                if(match) {
-                    const textContent = match[1].trim();
-                    const statusText = match[2].trim();
-                    const proposerText = match[3].trim();
-
-                    rawHtml += `
-                    <li class="py-4 border-b border-gray-100 flex flex-col gap-2.5 w-full overflow-hidden">
-                        <!-- 1. 제목 & 제기자 (단어 깨짐 방지 및 모바일 호환) -->
-                        <div class="font-bold text-gray-800 text-[14.5px] leading-snug break-words whitespace-normal">
-                            <span class="text-indigo-500 mr-1 text-lg align-middle">•</span>
-                            <span class="align-middle">${textContent}</span>
-                            <span class="inline-block text-indigo-800 font-bold text-[11.5px] bg-indigo-50/80 px-2 py-1 rounded-md border border-indigo-200 shadow-sm ml-0 mt-2 md:ml-2 md:mt-0 align-middle w-max">
-                                <i class="fa-solid fa-user-pen mr-1 text-indigo-500"></i> 제기자: <span class="text-gray-700 ml-0.5">${proposerText}</span>
-                            </span>
-                        </div>
-                        
-                        <!-- 2. 최종상태 (모바일 화면 뚫림 완벽 방지: break-words, whitespace-normal) -->
-                        <div class="pl-1 md:pl-4 mt-0.5 w-full">
-                            <div class="block w-full text-rose-800 font-medium px-4 py-3 bg-rose-50/80 rounded-lg text-[13.5px] border border-rose-200 shadow-sm leading-relaxed break-words whitespace-normal">
-                                <strong class="text-rose-600 font-black mr-1.5"><i class="fa-solid fa-flag mr-1"></i>최종상태:</strong> 
-                                ${statusText}
-                            </div>
-                        </div>
-                    </li>`;
-                } else {
-                    rawHtml += `<li class="py-3.5 border-b border-gray-100 break-words whitespace-normal leading-relaxed text-[14px]">${raw}</li>`;
-                }
-            });
-            rawContainer.innerHTML = rawHtml;
+            paintIssueMap(dong);
+            const node=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
+            // 데이터에 있는 줄바꿈만 표시한다. 원문 문자열을 HTML로 실행하지 않는다.
+            const lines=(n,txt)=>{String(txt??'').split('<br>').forEach((s,i)=>{if(i)n.append(node('br'));n.append(s)});return n};
+            issueEl('rawComplaintsContainer').replaceChildren(...data.rawList.map(raw=>{
+                const li=node('li'),m=raw.match(/^([\s\S]*?)(\(최종상태:[\s\S]*?\))(\s*-\s*제기자:[\s\S]*)$/);
+                if(m)li.append(...m.slice(1).map(s=>lines(node('span'),s)));else lines(li,raw);return li;
+            }));
+            issueEl('accordionContainer').replaceChildren(...data.unresolved.map((item,i)=>{
+                const section=node('div'),b=node('button'),panel=node('div'),dl=node('dl'),proposal=node('section'),advice=node('dl');
+                section.className='issue-case';b.type='button';panel.id='issue-case-'+i;panel.hidden=true;
+                b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',panel.id);
+                b.append(node('small',item.category),node('b',item.title),node('span','펼치기'));b.onclick=()=>toggleAccordion(b);
+                const field=(list,label,txt)=>list.append(node('dt',label),lines(node('dd'),txt));
+                [['제기자','proposer'],['대상지','target'],['현황 및 문제점','status'],['건의 및 요구사항','request'],['진행 흐름 및 행정 답변 (시계열)','flow']].forEach(([label,key])=>field(dl,label,item[key]));
+                panel.append(node('h4','회의록 기록'),dl);
+                proposal.className='issue-proposal';proposal.append(node('h4','기존 AI 실무 해결 제안'),node('strong','관(행정) 주도 실무 제안'));
+                [['단기/임시 조치','ai_short'],['중장기/예산 확보','ai_mid'],['갈등 중재안','ai_conflict']].forEach(([label,key])=>field(advice,label,item[key]));
+                proposal.append(advice,node('strong','민(마을/주민자치회) 주도 역할'));
+                if(item.ai_village){const ol=node('ol');item.ai_village.split('<br>').filter(s=>s.trim()).forEach(s=>ol.append(node('li',s)));proposal.append(ol)}
+                else proposal.append(node('p','마을 주도 방안 데이터가 아직 입력되지 않았습니다.'));
+                panel.append(proposal);section.append(b,panel);return section;
+            }));
         }
-
-        // [Tab 4] 아코디언 토글 애니메이션 로직
         function toggleAccordion(btn) {
-            const content = btn.nextElementSibling;
-            const icon = btn.querySelector('i');
-            
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                icon.classList.add('rotate-180');
-            } else {
-                content.classList.add('hidden');
-                icon.classList.remove('rotate-180');
-            }
+            const panel=btn.nextElementSibling;panel.hidden=!panel.hidden;
+            btn.setAttribute('aria-expanded',String(!panel.hidden));btn.lastElementChild.textContent=panel.hidden?'펼치기':'접기';
         }
         const DONG_ORDER = ['충장동', '동명동', '계림1동', '계림2동', '산수1동', '산수2동', '지산1동', '지산2동', '서남동', '학동', '학운동', '지원1동', '지원2동'];
         let dongData = {}; 
@@ -3133,6 +2729,7 @@
         else btn.removeAttribute('aria-current');
     });
 
+    if(tabId==='tab4')showIssueMap();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (tabId === 'tab2') {
@@ -4713,7 +4310,7 @@ window.portalAtlas = (() => {
         const th=node('th',f.title);th.scope='row';th.append(node('small',f.date));tr.append(th,node('td',val(name,f)),node('td',val('동구 평균',f)));
       });
     });
-    root.replaceChildren(frag);el('atlasReport').hidden=!selected;el('atlasCompare').hidden=!selected;
+    root.replaceChildren(frag);el('atlasReport').hidden=!selected;el('atlasCompare').hidden=!selected;el('atlasIssues').hidden=!selected;
   }
   function select(name,{focus=false,coord=null}={}) {
     if(name&&!DONG_ORDER.includes(name))return;
@@ -4840,6 +4437,7 @@ window.portalAtlas = (() => {
     selectDong.addEventListener('change',restore);
     el('atlasDongBack').onclick=()=>el('detailMapDongSelect').focus();
     el('atlasCompare').onclick=()=>openDongComparison(selected);
+    el('atlasIssues').onclick=()=>enterIssueBook(selected);
     el('atlasReport').onclick=()=>{if(!selected)return;switchMainTab('tab2');el('diaryTitle').focus({preventScroll:true})};
     el('atlasReset').onclick=()=>{fullOptions();resetView()};
     sync=initDetailTableSync(name=>{fullOptions();switchView('map');select(name,{focus:true})});
@@ -4853,7 +4451,11 @@ window.portalAtlas = (() => {
     if(window.ResizeObserver)new ResizeObserver(()=>{if(shown())requestAnimationFrame(refresh)}).observe(el('detailMap'));
     else window.addEventListener('resize',()=>requestAnimationFrame(refresh));
   }
-  return {init,refresh,switchView,getSelected:()=>selected,selectDong:select,authError(){authFailed=true;setStatus()}};
+  async function copyBoundaries(){
+    if(!geo){if(!loadPromise)loadPromise=loadGeo();await loadPromise;if(geo && shown())requestAnimationFrame(refresh)}
+    return geo && svg ? svg.cloneNode(true) : null;
+  }
+  return {init,refresh,switchView,copyBoundaries,getSelected:()=>selected,selectDong:select,authError(){authFailed=true;setStatus()}};
 })();
 
 </script>
