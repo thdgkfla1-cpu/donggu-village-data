@@ -345,271 +345,44 @@
 </style>
 <!-- STEP 8 STYLE END: 핵심 비율 다각화 분석 -->
 
-<!-- STEP 9 STYLE START: 마을 리포트 및 의제 분석 -->
-<style id="portal-report-style">
-    /* 이 탭 내부에만 적용 */
-    #section-tab2 {
-        min-width: 0;
-    }
-
-    /* 상단 행정동 선택 패널 */
-    #section-tab2 > div:first-child {
-        align-items: stretch;
-        padding: 20px;
-    }
-
-    #section-tab2 > div:first-child > div {
-        display: grid;
-        grid-template-columns: 190px minmax(0, 360px);
-        align-items: center;
-        gap: 12px;
-        width: 100%;
-        min-width: 0;
-    }
-
-    #section-tab2 > div:first-child label {
-        margin-bottom: 0;
-        text-align: left;
-        color: #334155;
-        line-height: 1.6;
-    }
-
-    #section-tab2 #reportSelect {
-        width: 100%;
-        min-width: 0;
-        min-height: 46px;
-        text-align: left;
-        font-size: 15px;
-        background-color: #ffffff;
-        border-color: #cbd5e1;
-    }
-
-    /* 리포트와 의제 패널 */
-    #section-tab2 > .grid {
-        gap: 20px;
-        min-width: 0;
-    }
-
-    #section-tab2 > .grid > div {
-        min-width: 0;
-        padding: 20px;
-    }
-
-    /* 제목과 지역 유형 배지가 겹치지 않도록 */
-    #section-tab2 > .grid > div > div:first-child {
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        min-width: 0;
-        padding-bottom: 14px;
-        border-bottom-color: #e2e8f0;
-    }
-
-    #section-tab2 h2 {
-        min-width: 0;
-        font-size: 18px;
-        line-height: 1.5;
-    }
-
-    #section-tab2 #reportType {
-        max-width: 100%;
-        padding: 6px 10px;
-        border: 1px solid #bfdbfe;
-        border-radius: 8px;
-        background-color: #eff6ff;
-        color: #1e40af;
-        white-space: normal;
-        overflow-wrap: anywhere;
-        line-height: 1.5;
-    }
-
-    /* 왼쪽 리포트의 기존 스크롤 영역 */
-    #section-tab2 > .grid > div:first-child > div:last-child {
-        min-height: 0;
-        gap: 14px;
-        padding-right: 6px;
-    }
-
-    /* 주요 강점 및 취약점 카드 */
-    #section-tab2 > .grid > div:first-child > div:last-child > .bg-blue-50,
-    #section-tab2 > .grid > div:first-child > div:last-child > .bg-orange-50 {
-        padding: 16px;
-        border-radius: 10px;
-        box-shadow: none;
-    }
-
-    #section-tab2 #strengthText,
-    #section-tab2 #weaknessText {
-        display: block;
-        margin-top: 6px;
-        line-height: 1.8;
-        overflow-wrap: anywhere;
-    }
-
-    /* 기존 심층 테마의 구분 색상은 유지 */
-    #section-tab2 #themesFullContainer > div {
-        padding: 16px;
-        border-radius: 10px;
-        box-shadow: none;
-    }
-
-    #section-tab2 #themesFullContainer strong {
-        line-height: 1.6;
-    }
-
-    #section-tab2 #themesFullContainer p {
-        margin-top: 4px;
-        padding-left: 0;
-        font-size: 13px;
-        line-height: 1.8;
-        letter-spacing: normal;
-        overflow-wrap: anywhere;
-    }
-
-    /* 기존 네 가지 의제 탭 */
-    #section-tab2 .agenda-tab {
-        min-width: 0;
-        min-height: 46px;
-        padding: 10px 8px;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        background-color: #ffffff;
-        color: #475569;
-        font-size: 13px;
-        line-height: 1.5;
-        box-shadow: none;
-    }
-
-    #section-tab2 .agenda-tab:hover {
-        background-color: #f8fafc;
-        border-color: #94a3b8;
-    }
-
-    #section-tab2 .agenda-tab.active {
-        background-color: #eff6ff;
-        border-color: #2563eb;
-        color: #1d4ed8;
-        box-shadow: inset 0 0 0 1px #2563eb;
-    }
-
-    /* 의제 본문 */
-    #section-tab2 #agendaContentBox {
-        min-width: 0;
-        min-height: 0;
-        padding: 18px;
-        border-color: #e2e8f0;
-        border-radius: 10px;
-        background-color: #f8fafc;
-        box-shadow: none;
-    }
-
-    #section-tab2 #agendaText {
-        min-width: 0;
-        line-height: 1.8;
-        overflow-wrap: anywhere;
-    }
-
-    #section-tab2 #agendaText p,
-    #section-tab2 #agendaText li {
-        line-height: 1.8;
-    }
-
-    /*
-     * 연도별 모아보기 안쪽의 중첩 스크롤 해제.
-     * 데스크톱에서는 바깥 agendaContentBox가 스크롤을 담당.
-     */
-    #section-tab2 #agendaText > div.overflow-y-auto {
-        max-height: none;
-        overflow: visible;
-        padding-right: 0;
-    }
-
-    /* 태블릿과 모바일: 내용 길이에 맞춰 펼치기 */
-    @media (max-width: 1023px) {
-        #section-tab2 > .grid {
-            grid-template-columns: minmax(0, 1fr);
-        }
-
-        #section-tab2 > .grid > div {
-            height: auto;
-            min-height: 0;
-        }
-
-        #section-tab2 > .grid > div:first-child > div:last-child {
-            overflow: visible;
-            padding-right: 0;
-        }
-
-        #section-tab2 #agendaContentBox {
-            overflow: visible;
-        }
-    }
-
-    @media (max-width: 767px) {
-        #section-tab2 > div:first-child,
-        #section-tab2 > .grid > div {
-            padding: 16px;
-        }
-
-        #section-tab2 > div:first-child > div {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 8px;
-        }
-
-        #section-tab2 h2 {
-            font-size: 17px;
-        }
-
-        #section-tab2 #agendaContentBox {
-            padding: 14px;
-        }
-    }
+<style>
+#section-tab2{--diary-ink:#254d3b;--diary-rule:#b6c8bb;color:#253c32}
+#section-tab2 [hidden]{display:none!important}
+.diary-header,.diary-report-head,.diary-links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.diary-header,.diary-page,.diary-links{max-width:1120px;margin-inline:auto}
+.diary-header h2{font-size:clamp(23px,3vw,32px);font-weight:800;color:var(--diary-ink)}
+.diary-header p:not(.diary-kicker){font-size:16px;line-height:1.7;color:#485d50}
+.diary-kicker{font-size:14px;letter-spacing:.025em;color:#536a58;font-weight:700;margin-bottom:4px}
+.diary-pick{min-width:180px}.diary-pick label{display:block;font-size:16px;font-weight:700}.diary-pick select{width:100%;margin-top:4px}
+.diary-links{justify-content:flex-start;border-bottom:1px solid var(--diary-rule);margin-block:10px 16px}
+.diary-links :is(a,button),.diary-return{display:inline-flex;align-items:center;min-height:48px;padding:6px 9px;text-decoration:underline;text-underline-offset:4px;color:#295740}
+.diary-links button{margin-inline-start:auto}
+.diary-page{margin-bottom:20px;background:#fff;padding:clamp(16px,2.5vw,34px);border:1px solid #c9d3c9;border-top:3px solid #4a7059}
+.diary-page h3{font-size:clamp(21px,2.5vw,26px);font-weight:800;color:var(--diary-ink)}
+#section-tab2 :is(h2,h3)[tabindex]{scroll-margin-top:10rem}
+.diary-modes,#diaryYears{display:flex;align-items:stretch;flex-wrap:wrap;gap:5px;margin:14px 0}
+#section-tab2 .agenda-tab,#diaryYears button{min-height:48px;padding:7px 14px;border:1px solid #a8bcad;border-radius:3px;color:#264938;background:#f4f6ee;font-size:16px;font-weight:700}
+#section-tab2 .agenda-tab[aria-pressed=true],#diaryYears button[aria-pressed=true]{color:white;background:#24583f;text-decoration:underline;text-underline-offset:4px}
+#diaryYears{padding-block:8px;border-block:1px solid #cdd6cb}
+#diaryYears button{background:white;border-color:transparent}#diaryYears button:last-child{border-color:#a8bcad}
+.diary-page :is(p,li),#themesFullContainer p{line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.diary-year-record{padding-block:10px}.diary-year-record h4,.diary-pair h4,#themesFullContainer strong{font-size:19px;font-weight:700;color:var(--diary-ink)}
+.diary-year-record li{padding:10px 0;border-bottom:1px solid #dde4dd;font-size:17px}.diary-year-record li:last-child{border:0}
+.diary-year-record .portal-agenda-line{display:grid;grid-template-columns:1.15em minmax(0,1fr)}
+.diary-year-record .portal-agenda-subline{margin-left:1.15em;margin-top:3px}.diary-year-record .portal-agenda-body{min-width:0}
+#agendaText[data-mode^=phase]>div>div{box-shadow:none;border-radius:4px;margin:18px 0 0;padding:18px;border:1px solid #c5d0c7}
+#agendaText[data-mode^=phase] .absolute{position:static;display:inline-block;margin:0 6px 6px 0;box-shadow:none;color:#294a36;background:#eaf1e7}
+#agendaText[data-mode^=phase] :is(p,li),#agendaText[data-mode^=phase] li>span:last-child{font-size:16px;line-height:1.8}
+#agendaText[data-mode^=phase] h4{font-size:20px}#agendaText[data-mode^=phase] .whitespace-nowrap{white-space:normal}
+#reportType{color:#385441;font-weight:700}.diary-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.diary-pair section,#themesFullContainer>div{padding:12px 0;border-top:1px solid var(--diary-rule)}
+#themesFullContainer>div{box-shadow:none;border-radius:0;background:white;border-width:1px 0 0!important}
+.diary-pair p,#themesFullContainer p{font-size:17px;padding:0;margin-top:4px}
+#section-tab2 :is(a,button,select):focus-visible{outline:3px solid #99501e;outline-offset:2px}
+@media(max-width:700px){.diary-pick{width:100%}.diary-links{gap:4px}.diary-links button{margin-inline-start:0}.diary-modes{display:grid;grid-template-columns:1fr 1fr}
+#section-tab2 .agenda-tab,#diaryYears button{padding:6px}.diary-pair{grid-template-columns:minmax(0,1fr);gap:5px}#section-tab2 :is(h2,h3)[tabindex]{scroll-margin-top:1rem}
+#diaryYears{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<!-- STEP 9 STYLE END: 마을 리포트 및 의제 분석 -->
-
-<!-- STEP 9 WRAP STYLE START -->
-<style id="portal-agenda-wrap-style">
-    /* 기호와 본문을 서로 다른 칸에 배치 */
-    #section-tab2 #agendaText .portal-agenda-line {
-        display: grid;
-        grid-template-columns: 1.2em minmax(0, 1fr);
-        align-items: start;
-        line-height: 1.8;
-    }
-
-    /* 세부 설명은 의제 제목보다 한 단계 들여쓰기 */
-    #section-tab2 #agendaText .portal-agenda-subline {
-        margin-left: 1.2em;
-        margin-top: 4px;
-    }
-
-    #section-tab2 #agendaText .portal-agenda-marker {
-        text-align: left;
-        white-space: nowrap;
-    }
-
-    #section-tab2 #agendaText .portal-agenda-body {
-        min-width: 0;
-        white-space: normal;
-        word-break: normal;
-        overflow-wrap: anywhere;
-    }
-</style>
-<!-- STEP 9 WRAP STYLE END -->
-
-    <!-- STEP 9 PANEL ORDER START -->
-<style id="portal-report-panel-order">
-    /* 기존 첫 번째 패널: 마을 종합 분석 리포트 */
-    #section-tab2 > .grid > div:first-child {
-        order: 2;
-    }
-
-    /* 기존 두 번째 패널: 5개년도 마을의제 심층 분석 */
-    #section-tab2 > .grid > div:last-child {
-        order: 1;
-    }
-</style>
-<!-- STEP 9 PANEL ORDER END -->
 
 <!-- STEP 10 STYLE START: 민원 분석 및 AI 제안 -->
 <style id="portal-complaint-style">
@@ -1118,52 +891,43 @@
         </section>
 
         <!-- [기존 탭 2] 마을 리포트 및 의제 분석 -->
-        <section id="section-tab2" class="hidden space-y-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col items-center gap-4">
-                <div class="w-full md:w-2/3 lg:w-1/2">
-                    <label class="block text-sm font-bold text-gray-600 mb-2 text-center break-keep"><i class="fa-solid fa-map-location-dot text-indigo-500"></i> 분석할 행정동 선택</label>
-                    <select id="reportSelect" class="w-full p-3.5 border border-indigo-200 rounded-xl font-bold bg-indigo-50 text-indigo-900 focus:ring-2 focus:ring-indigo-500 outline-none shadow-sm text-lg text-center cursor-pointer"></select>
+        <section id="section-tab2" class="hidden" aria-labelledby="diaryTitle">
+            <header class="diary-header">
+                <div><p class="diary-kicker">마을 다이어리 · 2022–2026</p><h2 id="diaryTitle" tabindex="-1">마을 리포트·의제</h2>
+                    <p>연도별 마을의제와 분석을 읽고, 같은 동의 통계로 이어서 살펴보세요.</p></div>
+                <div class="diary-pick"><label for="reportSelect">기록을 볼 행정동</label><select id="reportSelect"></select></div>
+            </header>
+            <nav class="diary-links" aria-label="선택한 동의 기록 바로가기">
+                <a href="#diaryAgendas">마을의제</a><a href="#diaryReport">종합 분석 리포트</a><button id="diaryMap" type="button">이 동의 지도·통계 →</button>
+            </nav>
+            <article class="diary-page" aria-labelledby="diaryAgendas">
+                <p class="diary-kicker">첫째 기록 · 마을의제</p><h3 id="diaryAgendas" tabindex="-1">5개년도 마을의제 심층 분석</h3>
+                <div id="diaryModes" class="diary-modes" role="group" aria-label="의제 기록과 분석">
+                    <button type="button" class="agenda-tab active" aria-pressed="true" aria-controls="agendaContentBox" data-tab="raw">연도별 의제 모아보기</button>
+                    <button type="button" class="agenda-tab" aria-pressed="false" aria-controls="agendaContentBox" data-tab="phase1">1단계: 과거 회고</button>
+                    <button type="button" class="agenda-tab" aria-pressed="false" aria-controls="agendaContentBox" data-tab="phase2">2단계: 26년 점검</button>
+                    <button type="button" class="agenda-tab" aria-pressed="false" aria-controls="agendaContentBox" data-tab="phase3">3단계: 향후 제안</button>
                 </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col h-[850px]">
-                    <div class="flex justify-between items-center mb-3 flex-shrink-0 border-b border-gray-100 pb-3">
-                        <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2 break-keep"><i class="fa-solid fa-book-open text-blue-500"></i> 마을 종합 분석 리포트</h2>
-                        <div id="reportType" class="px-3 py-1.5 bg-blue-100 text-blue-800 rounded-lg text-xs font-black whitespace-nowrap"></div>
-                    </div>
-                    
-                    <div class="flex flex-col gap-4 flex-grow overflow-y-auto pr-1">
-                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 shadow-sm">
-                            <strong class="text-blue-800 block mb-1 text-sm break-keep"><i class="fa-solid fa-lightbulb"></i> 주요 강점</strong>
-                            <span id="strengthText" class="text-gray-700 text-sm leading-relaxed break-keep"></span>
-                        </div>
-                        <div class="bg-orange-50 p-4 rounded-xl border border-orange-100 shadow-sm">
-                            <strong class="text-orange-800 block mb-1 text-sm break-keep"><i class="fa-solid fa-triangle-exclamation"></i> 취약점 및 개선과제</strong>
-                            <span id="weaknessText" class="text-gray-700 text-sm leading-relaxed break-keep"></span>
-                        </div>
-                        
-                        <div id="themesFullContainer" class="space-y-4 pt-2"></div>
-                    </div>
+                <div id="agendaContentBox">
+                    <div id="diaryYears" role="group" aria-label="기록 연도"><button type="button" data-year="2026" aria-controls="agendaText" aria-pressed="true">2026년</button>
+<button type="button" data-year="2025" aria-controls="agendaText" aria-pressed="false">2025년</button>
+<button type="button" data-year="2024" aria-controls="agendaText" aria-pressed="false">2024년</button>
+<button type="button" data-year="2023" aria-controls="agendaText" aria-pressed="false">2023년</button>
+<button type="button" data-year="2022" aria-controls="agendaText" aria-pressed="false">2022년</button>
+<button type="button" data-year="all" aria-controls="agendaText" aria-pressed="false">전체 연도</button></div>
+                    <div id="agendaText"></div>
                 </div>
-
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col h-[850px]">
-                    <div class="flex items-center gap-2 mb-5 pb-3 border-b border-gray-100 flex-shrink-0">
-                        <h2 class="text-xl font-bold text-gray-800 break-keep"><i class="fa-solid fa-magnifying-glass-chart text-indigo-500"></i> 5개년도 마을의제 심층 분석</h2>
-                    </div>
-                    
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-5 pb-4 border-b border-gray-100 flex-shrink-0">
-                        <button class="agenda-tab active px-2 py-3 text-[13px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 rounded-lg shadow-sm transition-colors break-keep" data-tab="phase1">1단계: 과거 회고</button>
-                        <button class="agenda-tab px-2 py-3 text-[13px] font-bold text-gray-500 border border-transparent hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors break-keep" data-tab="phase2">2단계: 26년 점검</button>
-                        <button class="agenda-tab px-2 py-3 text-[13px] font-bold text-gray-500 border border-transparent hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors break-keep" data-tab="phase3">3단계: 향후 제안</button>
-                        <button class="agenda-tab px-2 py-3 text-[13px] font-bold text-gray-500 border border-transparent hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors break-keep" data-tab="raw">연도별 의제 모아보기</button>
-                    </div>
-                    
-                    <div id="agendaContentBox" class="bg-gray-50 p-5 rounded-xl border border-gray-200 flex-grow overflow-y-auto shadow-inner relative">
-                        <div id="agendaText" class="text-gray-800 leading-relaxed text-sm"></div>
-                    </div>
+            </article>
+            <article class="diary-page" aria-labelledby="diaryReport">
+                <p class="diary-kicker">둘째 기록 · 마을 분석</p>
+                <div class="diary-report-head"><h3 id="diaryReport" tabindex="-1">마을 종합 분석 리포트</h3><span id="reportType"></span></div>
+                <div class="diary-pair">
+                    <section><h4>주요 강점</h4><p id="strengthText"></p></section>
+                    <section><h4>취약점 및 개선과제</h4><p id="weaknessText"></p></section>
                 </div>
-            </div>
+                <div id="themesFullContainer"></div>
+                <a class="diary-return" href="#diaryAgendas">마을의제로 돌아가기 ↑</a>
+            </article>
         </section>
 
         <!-- [기존 탭 3] 세부 지표 일람표 -->
@@ -3347,7 +3111,8 @@
             theme4: { bar: null, radar: null }
         };
         let modalChartInst = null;
-        let currentAgendaTab = 'phase1';
+        let currentAgendaTab = 'raw';
+        let currentDiaryYear = '2026';
         let checkedOrder = []; 
         const colors = ['#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899', '#ef4444', '#06b6d4', '#10b981', '#64748b', '#78350f', '#0ea5e9'];
 
@@ -3369,6 +3134,11 @@
     });
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (tabId === 'tab2') {
+        const dong = window.portalAtlas?.getSelected(), select = document.getElementById('reportSelect');
+        if (dong && select.value !== dong) { select.value = dong; updateReport(dong); }
+    }
 
     // 기존 탭 1 차트 크기 조정 유지
     if (tabId === 'tab1') {
@@ -4384,18 +4154,28 @@
         }
 
         function setupAgendaTabs() {
-            document.querySelectorAll('.agenda-tab').forEach(tab => {
-                tab.addEventListener('click', function() {
-                    document.querySelectorAll('.agenda-tab').forEach(t => {
-                        t.classList.remove('active', 'text-indigo-600', 'bg-indigo-50', 'border-indigo-200', 'shadow-sm');
-                        t.classList.add('text-gray-500', 'border-transparent');
-                    });
-                    this.classList.remove('text-gray-500', 'border-transparent');
-                    this.classList.add('active', 'text-indigo-600', 'bg-indigo-50', 'border-indigo-200', 'shadow-sm');
-                    currentAgendaTab = this.getAttribute('data-tab');
-                    updateAgendaReport(document.getElementById('reportSelect').value);
-                });
-            });
+            const modes = document.getElementById('diaryModes');
+            modes.onclick = event => {
+                const button = event.target.closest('button[data-tab]');
+                if (!button || currentAgendaTab === button.dataset.tab) return;
+                currentAgendaTab = button.dataset.tab;
+                for (const item of modes.querySelectorAll('button')) {
+                    item.setAttribute('aria-pressed', String(item === button));
+                    item.classList.toggle('active', item === button);
+                }
+                updateAgendaReport(document.getElementById('reportSelect').value);
+            };
+            document.getElementById('diaryYears').onclick = event => {
+                const button = event.target.closest('button[data-year]');
+                if (button) { currentDiaryYear = button.dataset.year; applyDiaryYear(); }
+            };
+            document.getElementById('diaryMap').onclick = () => {
+                const dong = document.getElementById('reportSelect').value;
+                window.portalAtlas.selectDong(dong);
+                window.portalAtlas.switchView('map');
+                switchMainTab('tab3');
+                document.getElementById('detailMapDongSelect').focus({preventScroll:true});
+            };
         }
 
         // STEP 9 WRAP SCRIPT START
@@ -4470,14 +4250,35 @@ function formatRawAgendaLines(container) {
     });
 }
 
+function applyDiaryYear() {
+    document.querySelectorAll('#diaryYears button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.year === currentDiaryYear)));
+    document.querySelectorAll('#agendaText .diary-year-record').forEach(record => {
+        record.hidden = currentDiaryYear !== 'all' && record.dataset.year !== currentDiaryYear;
+    });
+}
+
 function updateAgendaReport(dong) {
     const textEl = document.getElementById('agendaText');
-
+    const years = document.getElementById('diaryYears');
+    textEl.dataset.mode = currentAgendaTab;
+    years.hidden = true;
     if (currentAgendaTab === 'raw') {
         textEl.innerHTML = rawAgendas[dong] || '데이터가 없습니다.';
-
-        // 연도별 의제를 표시한 다음, 줄바꿈 정렬만 적용합니다.
         formatRawAgendaLines(textEl);
+        const wrap = textEl.firstElementChild;
+        if (!wrap) return;
+        const records = Array.from(wrap.children, block => [block, block.querySelector(':scope > h4')?.textContent.trim().match(/^\[(202[2-6])년\]$/)?.[1]]);
+        // 연도 구조가 달라지면 원문 전체를 그대로 표시한다.
+        if (records.length !== 5 || records.some(([,year]) => !year) || new Set(records.map(([,y]) => y)).size !== 5) return;
+        wrap.removeAttribute('class');
+        for (const [block,year] of records) {
+            block.className = 'diary-year-record';
+            block.dataset.year = year;
+            block.querySelector('h4').removeAttribute('class');
+            block.querySelector(':scope > ul')?.removeAttribute('class');
+        }
+        years.hidden = false;
+        applyDiaryYear();
     } else {
         textEl.innerHTML = (agendaReports[dong] && agendaReports[dong][currentAgendaTab]) ? agendaReports[dong][currentAgendaTab] : (agendaReports['동구 평균'][currentAgendaTab] || '데이터가 없습니다.');
     }
@@ -4508,7 +4309,10 @@ function updateAgendaReport(dong) {
                 });
             });
 
-            selContainer.addEventListener('change', () => updateReport(selContainer.value));
+            selContainer.addEventListener('change', () => {
+                updateReport(selContainer.value);
+                if (window.portalAtlas?.getSelected() !== selContainer.value) window.portalAtlas?.selectDong(selContainer.value);
+            });
         }
 
         function renderTable() {
@@ -4638,6 +4442,7 @@ function updateAgendaReport(dong) {
         function updateReport(dong) {
             const data = dongData[dong];
             if(!data) return;
+            document.getElementById('diaryTitle').textContent = dong + ' 마을 리포트·의제';
             document.getElementById('reportType').innerText = data.type;
             document.getElementById('strengthText').innerText = data.strength;
             document.getElementById('weaknessText').innerText = data.weakness;
@@ -5035,7 +4840,7 @@ window.portalAtlas = (() => {
     selectDong.addEventListener('change',restore);
     el('atlasDongBack').onclick=()=>el('detailMapDongSelect').focus();
     el('atlasCompare').onclick=()=>openDongComparison(selected);
-    el('atlasReport').onclick=()=>{if(!selected)return;const r=el('reportSelect');r.value=selected;r.dispatchEvent(new Event('change'));switchMainTab('tab2');r.focus()};
+    el('atlasReport').onclick=()=>{if(!selected)return;switchMainTab('tab2');el('diaryTitle').focus({preventScroll:true})};
     el('atlasReset').onclick=()=>{fullOptions();resetView()};
     sync=initDetailTableSync(name=>{fullOptions();switchView('map');select(name,{focus:true})});
     el('atlasMapMode').onclick=()=>switchView('map');el('atlasTableMode').onclick=()=>switchView('table');
@@ -5048,7 +4853,7 @@ window.portalAtlas = (() => {
     if(window.ResizeObserver)new ResizeObserver(()=>{if(shown())requestAnimationFrame(refresh)}).observe(el('detailMap'));
     else window.addEventListener('resize',()=>requestAnimationFrame(refresh));
   }
-  return {init,refresh,switchView,authError(){authFailed=true;setStatus()}};
+  return {init,refresh,switchView,getSelected:()=>selected,selectDong:select,authError(){authFailed=true;setStatus()}};
 })();
 
 </script>
