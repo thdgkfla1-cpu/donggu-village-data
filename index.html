@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>전남광주통합특별시 동구 마을 로컬데이터</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <link rel="stylesheet" href="./assets/portal-utilities.css">
+    <script src="./assets/chart-4.6.3.js"></script>
+    <script src="./assets/datalabels-2.0.0.js"></script>
+    <script src="./assets/papaparse-5.4.1.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* 1. 빙그레체 웹 폰트 불러오기 */
@@ -229,7 +229,8 @@
 
 <script
     id="naver-maps-sdk"
-    defer
+    async
+    onload="window.portalAtlas?.refresh()"
     src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=c6nrbf1oos&amp;callback=initDetailMap"
     onerror="setDetailMapStatus('지도 API 파일을 불러오지 못했습니다. 네트워크 연결을 확인해주세요.');">
 </script>
@@ -898,9 +899,9 @@
     </main>
     </div> <!-- dashboardScreen 닫기 -->    
 
-    <div id="chartModal" class="fixed inset-0 bg-black/60 hidden z-50 flex justify-center items-center backdrop-blur-sm">
+    <div id="chartModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 bg-black/60 hidden z-50 flex justify-center items-center backdrop-blur-sm">
         <div class="bg-white rounded-3xl shadow-2xl p-8 w-11/12 max-w-6xl relative">
-            <button id="closeModalBtn" class="absolute top-6 right-6 text-gray-400 hover:text-gray-800 text-4xl">&times;</button>
+            <button id="closeModalBtn" type="button" aria-label="비교 차트 닫기" class="absolute top-6 right-6 text-gray-400 hover:text-gray-800 text-4xl">&times;</button>
             <h2 id="modalTitle" class="text-2xl font-bold mb-8 text-center text-gray-800 break-keep"></h2>
             <div class="h-[550px] relative w-full"><canvas id="modalChart"></canvas></div>
         </div>
@@ -3569,7 +3570,7 @@
             }
         };
 
-        window.onload = function() {
+        document.addEventListener('DOMContentLoaded', function() {
             // 🚨 깃허브에 올린 파일명에 맞춰 "data.csv" 또는 "data_2.csv"로 수정하세요!
             Papa.parse("data.csv", {
                 download: true,
@@ -3706,9 +3707,9 @@
                             parkArea: Math.round(sumParkArea / totalCount), acc: Math.round(sumAcc / totalCount)
                         };
 
-                        document.getElementById('loading').classList.add('hidden');
-                        document.getElementById('introScreen').classList.remove('hidden'); 
                         initApp();
+                        document.getElementById('loading').classList.add('hidden');
+                        document.getElementById('introScreen').classList.remove('hidden');
                     } catch (e) {
                         document.getElementById('loading').innerHTML = `<div class="text-xl font-bold text-red-600 mb-2">데이터 분석 중 오류가 발생했습니다.</div><p class="text-gray-700">${e.message}</p>`;
                     }
@@ -3718,7 +3719,7 @@
                     document.getElementById('loading').classList.remove('animate-pulse');
                 }
             });
-        };
+        }, {once:true});
 
         function initApp() {
             renderUIElements();
@@ -3747,7 +3748,12 @@
                 updateReport('충장동'); 
             }
             
-            document.getElementById('closeModalBtn').addEventListener('click', () => { document.getElementById('chartModal').classList.add('hidden'); });
+            const modal=document.getElementById('chartModal');
+            document.getElementById('closeModalBtn').addEventListener('click',closeComparisonDialog);
+            modal.addEventListener('keydown',event=>{
+                if(event.key==='Escape'){ event.preventDefault();closeComparisonDialog(); }
+                else if(event.key==='Tab'){ event.preventDefault();document.getElementById('closeModalBtn').focus(); }
+            });
         }
 
         function setupAgendaTabs() {
@@ -4195,10 +4201,22 @@ function updateAgendaReport(dong) {
             });
         }
 
+        let modalOpener=null;
+        function closeComparisonDialog() {
+            document.getElementById('chartModal').classList.add('hidden');
+            document.getElementById('dashboardScreen').inert=false;
+            modalOpener?.focus({preventScroll:true});
+            modalOpener=null;
+        }
         function openModal(title, dataKey) {
+            modalOpener=document.querySelector('#atlasTablePanel th[data-key="'+CSS.escape(dataKey)+'"]') || document.activeElement;
             const modal = document.getElementById('chartModal');
+            const headerText=modalOpener?.firstChild?.textContent || '';
+            const unit=headerText.trim().match(/\(([^()]*)\)$/)?.[1] || '';
             document.getElementById('modalTitle').innerText = ` 행정동별 비교 [ ${title} ]`;
             modal.classList.remove('hidden');
+            document.getElementById('dashboardScreen').inert=true;
+            document.getElementById('closeModalBtn').focus({preventScroll:true});
             const labels = [...DONG_ORDER, '동구 평균'];
             const dataVals = labels.map(dong => dongData[dong] ? dongData[dong][dataKey] : 0);
             if (modalChartInst) modalChartInst.destroy();
@@ -4224,7 +4242,7 @@ function updateAgendaReport(dong) {
                             anchor: 'end',
                             align: 'top',
                             formatter: function(value) {
-                                return value.toLocaleString() + (title.includes('비율') || title.includes('율') ? '%' : (title.includes('인구') || title.includes('가구') || title.includes('수급') || title.includes('등록') || title.includes('남성') || title.includes('여성') || title.includes('유소년') || title.includes('고령') ? '명' : ''));
+                                return value.toLocaleString() + unit;
                             },
                             font: { weight: 'bold', size: 12 },
                             color: '#1e293b'
