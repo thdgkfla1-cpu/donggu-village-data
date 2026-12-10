@@ -588,6 +588,7 @@
     }
 </style>
 <!-- STEP 12 STYLE END: 반응형 보완 -->
+<link rel="stylesheet" href="./assets/refresh.css">
 </head>
 <body class="text-gray-800 relative">
 
@@ -602,22 +603,22 @@
         <div class="portal-shell-width entry-content">
             <div class="entry-cover">
                 <div>
-                    <h1>데이터로 만나는<br>우리 동네</h1>
-                    <p>동구 13개 행정동의 통계와 마을의제,<br>동구의회 회의록에 담긴 지역 현안을 살펴보세요.</p>
+                    <h1><span>데이터로 만나는</span><strong>우리 동네</strong></h1>
+                    
                 </div>
             </div>
             <section class="entry-services" aria-labelledby="service-heading">
-                <h2 id="service-heading">어떤 기록을 보시겠어요?</h2>
+                <h2 id="service-heading">기록 선택</h2>
                 <button type="button" id="entry-village" class="entry-service" data-service="village" onclick="enterDashboard('village')">
                     <span class="entry-no">제1권</span>
                     <span><span class="entry-name">동구 마을데이터 분석</span>
-                        <span class="entry-desc">지도에서 동을 찾고 통계, 비교 차트, 연도별 마을의제를 봅니다.</span></span>
+                        <span class="entry-desc">마을 통계 · 행정동 비교 · 마을의제</span></span>
                     <span class="entry-cta">접속하기</span>
                 </button>
                 <button type="button" id="entry-complaint" class="entry-service" data-service="complaint" onclick="enterDashboard('complaint')">
                     <span class="entry-no">제2권</span>
                     <span><span class="entry-name">동구 민원 데이터 분석</span>
-                        <span class="entry-desc">의회 회의록을 바탕으로 정리한 민원 현황과 AI 제안을 봅니다.</span></span>
+                        <span class="entry-desc">의회 회의록 · 민원 현황 · AI 제안</span></span>
                     <span class="entry-cta">접속하기</span>
                 </button>
             </section>
@@ -631,7 +632,7 @@
         <div class="portal-shell-width">
             <div class="portal-headrow">
                 <h1 class="portal-brand">전남광주통합특별시 동구 마을 로컬데이터 포털</h1>
-                <button type="button" class="portal-home-button" onclick="goHome()">처음으로</button>
+                <button type="button" class="portal-home-button" id="portalBack" hidden onclick="history.back()">← 이전 화면</button><button type="button" class="portal-home-button" onclick="goHome()">처음으로</button>
             </div>
             <p class="portal-updated">최근 업데이트: 2026.10 | 행정동별 세부 지표 일람표 최신화('26.9월 기준)</p>
             <nav class="portal-nav" aria-label="분석 메뉴">
@@ -647,7 +648,7 @@
         
         <!-- [기존 탭 1] 핵심 비율 다각화 분석 -->
         <section id="section-tab1" aria-labelledby="compareTitle">
-    <header class="cmp-head"><h2 id="compareTitle" tabindex="-1">핵심 비율 비교</h2><p>비교할 동을 고르고 한 주제씩 살펴보세요. 동구 평균은 항상 함께 표시됩니다.</p></header>
+    <header class="cmp-head"><h2 id="compareTitle" tabindex="-1">핵심 비율 비교</h2><p>선택 행정동과 동구 평균 비교</p></header>
     <div class="cmp-layout"><aside class="cmp-selector">
       <fieldset><legend>비교할 행정동</legend><p>여러 동을 선택할 수 있습니다.</p><div id="checkboxContainer"></div></fieldset>
       <p id="cmpSelection" class="cmp-selection" aria-live="polite"></p>
@@ -704,7 +705,7 @@
         <section id="section-tab2" class="hidden" aria-labelledby="diaryTitle">
             <header class="diary-header">
                 <div><p class="diary-kicker">마을 다이어리 · 2022–2026</p><h2 id="diaryTitle" tabindex="-1">마을 리포트·의제</h2>
-                    <p>연도별 마을의제와 분석을 읽고, 같은 동의 통계로 이어서 살펴보세요.</p></div>
+                    <p>연도별 의제와 마을 종합 분석</p></div>
                 <div class="diary-pick"><label for="reportSelect">기록을 볼 행정동</label><select id="reportSelect"></select></div>
             </header>
             <nav class="diary-links" aria-label="선택한 동의 기록 바로가기">
@@ -743,7 +744,7 @@
         <!-- [기존 탭 3] 세부 지표 일람표 -->
         <section id="section-tab3" class="hidden">
             <div class="atlas-head">
-  <div><h2>우리동네 지도·통계</h2><p>한 동의 기록을 살펴보거나, 13개 동의 지표를 나란히 비교하세요.</p></div>
+  <div><h2>우리동네 지도·통계</h2><p>분야별 지도와 행정동 비교표</p></div>
   <div class="atlas-switch" role="group" aria-label="통계 보기 방식">
     <button type="button" id="atlasMapMode" aria-controls="atlasMapPanel" aria-pressed="true">지도에서 보기</button>
     <button type="button" id="atlasTableMode" aria-controls="atlasTablePanel" aria-pressed="false">13개 동 나란히 보기</button>
@@ -753,7 +754,6 @@
   <div class="atlas-grid">
     <div class="atlas-mapcol">
       <div class="atlas-controls" id="detailMapFilters">
-        <label>행정동 검색<input id="detailMapSearch" type="search" list="atlasNames" placeholder="예: 계림1동" autocomplete="off"></label><datalist id="atlasNames"></datalist>
         <label>행정동 선택<select id="detailMapDongSelect"></select></label>
         <label>통계 분야<select id="atlasMapGroup"></select></label>
         <label>지도 표시 지표<select id="detailMapMetricSelect"></select></label>
@@ -783,8 +783,8 @@
     </div>
     <section class="atlas-reading" aria-labelledby="atlasStatsTitle">
       <h3 id="atlasStatsTitle" tabindex="-1" aria-live="polite">동구 전체 지표</h3>
-      <p>일람표와 같은 값입니다. 항목마다 단위와 기준시점이 다릅니다.</p>
-      <div class="atlas-tools"><button type="button" id="atlasDongBack">행정동 다시 선택</button><button type="button" id="atlasCompare" hidden>이 동을 비교에 추가</button><button type="button" id="atlasReport" hidden>이 동의 리포트·의제</button><button type="button" id="atlasIssues" hidden>이 동의 민원 보기</button></div>
+      <p>지표별 단위 · 기준시점</p>
+      <div class="atlas-tools"><button type="button" id="atlasReport" hidden>이 동의 리포트·의제</button><button type="button" id="atlasIssues" hidden>이 동의 민원 보기</button></div>
       <div id="detailMapSummary"></div>
     </section>
   </div>
@@ -843,18 +843,18 @@
         <!-- Tab 4: 민원 분석 및 AI 해결 제안 -->
         <section id="section-tab4" class="hidden" aria-labelledby="issueTitle">
           <header class="issue-head"><p class="issue-kicker">마을 현안 기록부</p><h2 id="issueTitle" tabindex="-1">민원 분석 및 AI 제안</h2>
-            <p>동구의회 회의록에서 추출한 민원입니다. 동구청 전체 민원 접수 통계와는 범위가 다릅니다.</p></header>
+            <p>자료 범위: 동구의회 회의록 수록 민원</p></header>
+          <nav class="issue-nav" aria-label="민원 분석 화면"><button data-view="overview">지도·집계</button><button data-view="raw" id="issueRawLink">민원 목록</button><button data-view="notes" id="issueNotesLink">미해결·AI 제안</button></nav>
           <div class="issue-totals" aria-label="동구 전체 집계"><div>전체 민원<strong>141건</strong></div><div>해결 완료<strong>25건</strong></div><div>미해결/진행 중<strong>116건</strong></div></div>
           <div class="issue-spread">
-            <section class="issue-sheet issue-picker"><p class="issue-kicker">행정동별 기록</p><h3>우리 동의 민원 살펴보기</h3>
+            <section class="issue-sheet issue-picker"><p class="issue-kicker">행정동별 기록</p><h3>선택 행정동 현황</h3>
               <label for="complaintSelect">행정동 선택</label><select id="complaintSelect" onchange="renderComplaints(this.value)"></select>
               <div aria-live="polite" aria-atomic="true"><h4 id="issueDong"></h4><p id="issueCounts"></p><p id="issueDifference" hidden></p></div>
-              <nav aria-label="민원 기록 바로가기"><a href="#issueRaw" id="issueRawLink">전체 민원 목록</a><a href="#issueNotes" id="issueNotesLink">미해결 민원·AI 제안</a><a href="#issueTableTitle">13개 동 집계표</a></nav>
               <div class="issue-related"><strong>같은 동의 마을데이터</strong><button type="button" id="issueDiary">리포트·의제 보기 →</button><button type="button" id="issueAtlas">지도·통계 보기 →</button></div>
             </section>
             <figure class="issue-sheet issue-map"><figcaption><p class="issue-kicker">동구 전체 · 행정동 단위</p><h3>회의록 민원 분포</h3></figcaption>
               <div id="issueMap" aria-label="행정동별 집계 경계도">경계를 불러오는 중입니다.</div>
-              <div id="issueLegend" aria-label="지도 범례"></div><p class="issue-caption">색은 집계표의 총 민원 건수입니다. 경계나 동 이름을 누르면 해당 동의 기록을 봅니다.</p>
+              <div id="issueLegend" aria-label="지도 범례"></div><p class="issue-caption">행정동별 회의록 민원 건수</p>
               <details><summary>경계 출처</summary><p>경계 자료: 2026.07.01 버전 · 원자료:
     <a href="https://sgis.kostat.go.kr"
        target="_blank" rel="noopener noreferrer"
@@ -875,10 +875,10 @@
           <article class="issue-sheet"><p class="issue-kicker">회의록 기록</p><h3 id="issueRaw" tabindex="-1">전체 민원 목록</h3><ul id="rawComplaintsContainer"></ul>
             <a href="#complaintSelect">다른 동 선택 ↑</a></article>
           <article class="issue-sheet"><p class="issue-kicker">정책 검토 노트</p><h3 id="issueNotes" tabindex="-1">미해결 민원과 AI 실무 제안</h3>
-            <p>민원을 펼치면 회의록에 정리된 내용과 기존에 작성된 AI 제안을 구분해 볼 수 있습니다. 제안은 확정된 행정 조치가 아닙니다.</p>
+            <p>기존 AI 검토 의견 · 확정된 행정 조치와 구분</p>
             <div id="accordionContainer"></div><a href="#complaintSelect">다른 동 선택 ↑</a></article>
           <article class="issue-sheet"><p class="issue-kicker">동구 전체 · 집계표 기준</p><h3 id="issueTableTitle" tabindex="-1">13개 동 민원 집계와 유형별 분포</h3>
-            <ul class="issue-types"><li>교통/주차<b>41건</b></li><li>주거/안전<b>40건</b></li><li>문화/환경<b>35건</b></li><li>복지/보건<b>19건</b></li><li>상권/경제<b>6건</b></li></ul><p>표에서 동 이름을 누르면 그 동의 기록으로 이동합니다.</p>
+            <ul class="issue-types"><li>교통/주차<b>41건</b></li><li>주거/안전<b>40건</b></li><li>문화/환경<b>35건</b></li><li>복지/보건<b>19건</b></li><li>상권/경제<b>6건</b></li></ul><p>행정동 선택으로 기록 조회</p>
             <div class="issue-scroll" role="region" tabindex="0" aria-label="행정동별 민원 집계표, 가로 스크롤 가능"><table id="issueTable"><thead><tr><th scope="col">행정동</th><th scope="col">총 민원</th><th scope="col">해결</th><th scope="col">미해결</th><th scope="col">최다 발생 (1순위)</th><th scope="col">교통/주차</th><th scope="col">주거/안전</th><th scope="col">상권/경제</th><th scope="col">복지/보건</th><th scope="col">문화/환경</th></tr></thead><tbody>
 <tr><th scope="row"><button type="button" data-name="충장동">충장동</button></th><td>10</td><td>1</td><td>9</td><td>상권/경제</td><td>2</td><td>0</td><td>3</td><td>2</td><td>3</td></tr>
 <tr><th scope="row"><button type="button" data-name="동명동">동명동</button></th><td>14</td><td>4</td><td>10</td><td>문화/환경</td><td>3</td><td>3</td><td>0</td><td>1</td><td>7</td></tr>
@@ -2643,10 +2643,9 @@
                 const n=p.dataset.dong,count=counts.get(n),band=issueBands.find(b=>count<=b.max);
                 p.setAttribute('fill',band?.color || '#d9d9d9');p.setAttribute('stroke',n===name?'#3d2516':'#496353');p.setAttribute('stroke-width',n===name?'4':'1.2');
             });
-            map.querySelectorAll('[data-dong-label]').forEach(g=>{
-                const n=g.dataset.dongLabel,t=g.querySelector('text');
-                t.textContent=(n===name?'✓ ':'')+n;t.setAttribute('fill',n===name?'#382313':'#193d30');
-            });
+            map.querySelector('text')?.remove();
+            const p=[...map.querySelectorAll('path[data-dong]')].find(p=>p.dataset.dong===name);
+            if(p){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',p.dataset.x);t.setAttribute('y',p.dataset.y);t.setAttribute('text-anchor','middle');t.setAttribute('style','pointer-events:none;paint-order:stroke;stroke:white;stroke-width:4px;font-weight:700');t.textContent=name;p.parentNode.append(t)}
         }
         async function showIssueMap() {
             const map=issueEl('issueMap');if(issueMapRequest || map.querySelector('svg'))return;
@@ -2654,7 +2653,7 @@
                 issueMapRequest=window.portalAtlas.copyBoundaries();
                 const svg=await issueMapRequest;if(!svg)throw new Error();
                 svg.setAttribute('aria-label','행정동별 회의록 민원 건수 분포. 동일한 건수는 아래 집계표에서 확인할 수 있습니다.');
-                map.replaceChildren(svg);paintIssueMap(issueEl('complaintSelect').value);
+                svg.setAttribute('viewBox','0 0 500 380');map.replaceChildren(svg);paintIssueMap(issueEl('complaintSelect').value);
             } catch {map.textContent='행정동 경계를 표시할 수 없습니다. 행정동 선택과 집계표에서 같은 기록을 볼 수 있습니다.'}
             finally {issueMapRequest=null}
         }
@@ -2677,13 +2676,13 @@
             const lines=(n,txt)=>{String(txt??'').split('<br>').forEach((s,i)=>{if(i)n.append(node('br'));n.append(s)});return n};
             issueEl('rawComplaintsContainer').replaceChildren(...data.rawList.map(raw=>{
                 const li=node('li'),m=raw.match(/^([\s\S]*?)(\(최종상태:[\s\S]*?\))(\s*-\s*제기자:[\s\S]*)$/);
-                if(m)li.append(...m.slice(1).map(s=>lines(node('span'),s)));else lines(li,raw);return li;
+                const b=node('button',m?m[1]:raw.split('(')[0]||raw);b.type='button';b.onclick=()=>openRecord(b.textContent,lines(node('p'),raw));li.append(b);return li;
             }));
             issueEl('accordionContainer').replaceChildren(...data.unresolved.map((item,i)=>{
                 const section=node('div'),b=node('button'),panel=node('div'),dl=node('dl'),proposal=node('section'),advice=node('dl');
                 section.className='issue-case';b.type='button';panel.id='issue-case-'+i;panel.hidden=true;
                 b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',panel.id);
-                b.append(node('small',item.category),node('b',item.title),node('span','펼치기'));b.onclick=()=>toggleAccordion(b);
+                b.append(node('small',item.category),node('b',item.title),node('span','상세'));b.setAttribute('aria-haspopup','dialog');b.removeAttribute('aria-expanded');b.removeAttribute('aria-controls');b.onclick=()=>openRecord(item.title,panel);
                 const field=(list,label,txt)=>list.append(node('dt',label),lines(node('dd'),txt));
                 [['제기자','proposer'],['대상지','target'],['현황 및 문제점','status'],['건의 및 요구사항','request'],['진행 흐름 및 행정 답변 (시계열)','flow']].forEach(([label,key])=>field(dl,label,item[key]));
                 panel.append(node('h4','회의록 기록'),dl);
@@ -2730,7 +2729,7 @@
         else btn.removeAttribute('aria-current');
     });
 
-    if(tabId==='tab4')showIssueMap();
+    if(tabId==='tab4'){issueView('overview');showIssueMap()}
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (tabId === 'tab2') {
@@ -4308,18 +4307,19 @@ window.portalAtlas = (() => {
     const t=el('detailMapStatus'); if(!t)return;
     const active=!!layer&&!authFailed&&!nativeError;
     el('atlasBoundaryMap').hidden=active;
-    t.textContent=active?'네이버 지도 · 행정동을 누르면 전체 지표가 바뀝니다.':
-      geo?'행정동 경계도 · 네이버 배경지도 없이도 동을 선택할 수 있습니다.':
+    t.textContent=active?'네이버 지도 · 선택 동 확대':
+      geo?'행정동 경계도 · 선택 동 확대':
       loadPromise?'동구 행정동 경계를 불러오는 중입니다.':'지도를 표시할 수 없습니다. 행정동 목록에서 같은 통계를 볼 수 있습니다.';
   }
   function fillGroups(select) {
-    select.replaceChildren(new Option('전체 분야',''),...groups.map((g,i)=>new Option(g,String(i))));
+    select.replaceChildren(...(select.id==='atlasTableGroup'?[new Option('전체 분야','')]:[]),...groups.map((g,i)=>new Option(g,String(i))));
   }
   function renderStats() {
     const name=selected||'동구 합계', root=el('detailMapSummary');
-    el('atlasStatsTitle').textContent=(selected||'동구 합계')+' · 전체 '+fields.length+'개 지표';
+    el('atlasStatsTitle').textContent=(selected||'동구 합계')+' · '+groups[Number(el('atlasMapGroup').value)];
     const frag=document.createDocumentFragment();
     groups.forEach((g,i)=>{
+      if(i!==Number(el('atlasMapGroup').value))return;
       const table=node('table'),head=table.createTHead().insertRow(),body=table.createTBody();
       table.setAttribute('aria-label',g+' 지표');['지표 · 기준',name,'동구 평균'].forEach(h=>{const cell=node('th',h);cell.scope='col';head.append(cell)});
       frag.append(node('h4',g),table);
@@ -4328,14 +4328,14 @@ window.portalAtlas = (() => {
         const th=node('th',f.title);th.scope='row';th.append(node('small',f.date));tr.append(th,node('td',val(name,f)),node('td',val('동구 평균',f)));
       });
     });
-    root.replaceChildren(frag);el('atlasReport').hidden=!selected;el('atlasCompare').hidden=!selected;el('atlasIssues').hidden=!selected;
+    root.replaceChildren(frag);el('atlasReport').hidden=!selected;el('atlasIssues').hidden=!selected;
   }
   function select(name,{focus=false,coord=null}={}) {
     if(name&&!DONG_ORDER.includes(name))return;
-    selected=name;
+    selected=name;fitDong();
     const dongList=el('detailMapDongSelect');
     if(dongList.options.length!==DONG_ORDER.length+1)dongList.replaceChildren(new Option('동구 전체',''),...DONG_ORDER.map(n=>new Option(n,n)));
-    dongList.value=name;el('detailMapSearch').value=name;
+    dongList.value=name;
     sync?.sync(name);renderStats();paint();
     if(popup){popup.close();if(name&&shown()&&layer&&!authFailed&&!nativeError){
       const content=node('div',name+' · '+item().title+' '+val(name,item()));content.style.padding='6px 10px';
@@ -4362,7 +4362,7 @@ window.portalAtlas = (() => {
     const add=(c,t)=>{const li=node('li'),s=node('i');s.style.background=c;li.append(s,document.createTextNode(t));list.append(li)};
     [...cuts,Infinity].forEach((limit,i)=>add(colors[i],!cuts.length?'같은 구간':i===0?band(limit)+' 미만':i===cuts.length?band(cuts[i-1])+' 이상':band(cuts[i-1])+' 이상 ~ '+band(limit)+' 미만'));
     add(missing,'자료 없음');legend.replaceChildren(node('strong',f.title+' · 범례'),list);
-    if(selected)select(selected);else paint();
+    renderStats();paint();
   }
   function color(name){const v=dongData[name]?.[key];return Number.isFinite(v)?colors[cuts.filter(c=>v>=c).length]:missing}
   function style(name,over=false){return {fillColor:color(name),fillOpacity:.75,strokeColor:name===selected?'#163a75':over?'#342d26':'#426859',strokeWeight:name===selected?4:over?3:1.2,strokeOpacity:1,clickable:true,zIndex:name===selected?3:1}}
@@ -4391,17 +4391,19 @@ window.portalAtlas = (() => {
       const anchor=insidePoint(polys);anchors.set(name,{pair:anchor}); const [x,y]=xy(anchor);
       const d=polys.flatMap(p=>p.map(r=>r.map((c,i)=>(i?'L':'M')+xy(c).map(v=>v.toFixed(2)).join(',')).join('')+'Z')).join('');
       const path=svgNode('path',{d,'fill-rule':'evenodd','data-dong':name});svg.append(path);shapes.set(name,path);
-      const side=x<250?-1:1;names.push({name,x,y,side});
-      path.addEventListener('click',()=>select(name,{focus:matchMedia('(max-width:900px)').matches}));path.addEventListener('mouseenter',()=>{hover=name;paint()});path.addEventListener('mouseleave',()=>{hover='';paint()});
-    });
-    [-1,1].forEach(side=>{
-      const ns=names.filter(n=>n.side===side).sort((a,b)=>a.y-b.y);
-      let prev=0;ns.forEach((n,i)=>{const yy=Math.min(360-22*(ns.length-1-i),Math.max(n.y,prev+22));prev=yy;
-        const xx=side<0?81:418,g=svgNode('g',{'data-dong-label':n.name,style:'cursor:pointer'});
-        g.append(svgNode('path',{d:'M'+n.x+','+n.y+' L'+xx+','+yy,stroke:'#6c8078',fill:'none','pointer-events':'none'}));
-        const t=svgNode('text',{x:xx+side*3,y:yy+5,'text-anchor':side<0?'end':'start',fill:'#193d30','font-size':17,'font-weight':700});t.textContent=n.name;g.append(t);g.addEventListener('click',()=>select(n.name));layerNames.append(g);
-      });
-    });svg.append(layerNames);el('atlasBoundaryMap').replaceChildren(svg);paint();
+      path.dataset.x=x;path.dataset.y=y;
+      const pts=polys.flat(2),xs=pts.map(c=>c[0]),ys=pts.map(c=>c[1]);
+      anchors.get(name).bounds=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];
+      path.onclick=()=>select(name===selected?'':name);
+    });el('atlasBoundaryMap').replaceChildren(svg);fitDong();paint();
+  }
+  function fitDong(){
+    if(!svg)return;
+    let vb='0 0 500 380';const b=anchors.get(selected)?.bounds;
+    if(b){const [w,s,e,n]=geo.bbox,k=Math.min(440/((e-w)*Math.cos((s+n)*Math.PI/360)),350/(n-s)),kx=k*Math.cos((s+n)*Math.PI/360);
+      const x=250+(b[0]-(w+e)/2)*kx,y=190-(b[3]-(s+n)/2)*k,width=(b[2]-b[0])*kx,height=(b[3]-b[1])*k,pad=Math.max(width,height)*.12;
+      vb=[x-pad,y-pad,width+2*pad,height+2*pad].join(' ');
+    }svg.setAttribute('viewBox',vb);needsFit=true;if(nativeMap)refresh();
   }
   async function loadGeo(){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
@@ -4423,17 +4425,14 @@ window.portalAtlas = (() => {
       if(!nativeMap){
         const [w,s,e,n]=geo.bbox;bounds=new m.LatLngBounds(new m.LatLng(s,w),new m.LatLng(n,e));
         nativeMap=new m.Map(box,{center:bounds.getCenter(),zoom:13,zoomControl:true,draggable:true,pinchZoom:true,scrollWheel:false,keyboardShortcuts:true});
-        layer=new m.Data(); layer.addGeoJson(geo);layer.setMap(nativeMap);popup=new m.InfoWindow({content:'',disableAutoPan:true});
-        m.Event.addListener(layer,'click',e=>select(e.feature.getProperty('dong_key'),{coord:e.coord,focus:matchMedia('(max-width:900px)').matches}));
+        layer=new m.Data(); layer.addGeoJson(geo);layer.setMap(nativeMap);
+        m.Event.addListener(layer,'click',e=>{const n=e.feature.getProperty('dong_key');select(n===selected?'':n)});
         ['mouseover','mouseout'].forEach(type=>m.Event.addListener(layer,type,e=>{hover=type==='mouseover'?e.feature.getProperty('dong_key'):'';paint()}));
-        anchors.forEach((a,name)=>{a.latLng=new m.LatLng(a.pair[1],a.pair[0]);const label=node('span',name);label.className='atlas-name';
-          const marker=new m.Marker({map:nativeMap,position:a.latLng,title:name,icon:{content:label,anchor:new m.Point(18,7)}});
-          m.Event.addListener(marker,'click',()=>select(name,{focus:matchMedia('(max-width:900px)').matches}));labels.push(marker);
-        });paint();
+        paint();
       }
       const size=box.clientWidth+':'+box.clientHeight;
       if(size!==lastSize){nativeMap.setSize(new m.Size(box.clientWidth,box.clientHeight));lastSize=size;if(!selected)needsFit=true}
-      if(needsFit){nativeMap.fitBounds(bounds,{top:24,right:24,bottom:24,left:24});needsFit=false}
+      if(needsFit){const b=anchors.get(selected)?.bounds;nativeMap.fitBounds(b?new m.LatLngBounds(new m.LatLng(b[1],b[0]),new m.LatLng(b[3],b[2])):bounds,{top:24,right:24,bottom:24,left:24});needsFit=false}
     }catch{nativeError=true}
     setStatus();
   }
@@ -4445,20 +4444,11 @@ window.portalAtlas = (() => {
       return {index:th.cellIndex,key:th.dataset.key,group:Number(th.dataset.group),title,unit,date:th.querySelector('.date-badge').textContent.trim()};
     });
     const selectDong=el('detailMapDongSelect');selectDong.replaceChildren(new Option('동구 전체',''),...DONG_ORDER.map(n=>new Option(n,n)));
-    el('atlasNames').replaceChildren(...DONG_ORDER.map(n=>new Option(n,n)));
-    selectDong.onchange=()=>select(selectDong.value,{focus:matchMedia('(max-width:900px)').matches});
-    const search=el('detailMapSearch');search.oninput=()=>{const q=search.value.trim();if(DONG_ORDER.includes(q))select(q);else if(!q)select('');
-      else{selectDong.replaceChildren(new Option('검색 결과에서 선택',''),...DONG_ORDER.filter(n=>n.includes(q)).map(n=>new Option(n,n)));}};
-    const fullOptions=()=>selectDong.replaceChildren(new Option('동구 전체',''),...DONG_ORDER.map(n=>new Option(n,n)));
-    function restore(){fullOptions();selectDong.value=selected}
-    search.addEventListener('input',()=>{if(!search.value||DONG_ORDER.includes(search.value))restore()});
-    selectDong.addEventListener('change',restore);
-    el('atlasDongBack').onclick=()=>el('detailMapDongSelect').focus();
-    el('atlasCompare').onclick=()=>openDongComparison(selected);
+    selectDong.onchange=()=>select(selectDong.value);
     el('atlasIssues').onclick=()=>enterIssueBook(selected);
     el('atlasReport').onclick=()=>{if(!selected)return;switchMainTab('tab2');el('diaryTitle').focus({preventScroll:true})};
-    el('atlasReset').onclick=()=>{fullOptions();resetView()};
-    sync=initDetailTableSync(name=>{fullOptions();switchView('map');select(name,{focus:true})});
+    el('atlasReset').onclick=()=>{resetView()};
+    sync=initDetailTableSync(name=>{switchView('map');select(name,{focus:true})});
     el('atlasMapMode').onclick=()=>switchView('map');el('atlasTableMode').onclick=()=>switchView('table');
     fillGroups(el('atlasMapGroup'));fillGroups(el('atlasTableGroup'));el('atlasMapGroup').onchange=fillMetrics;
     el('detailMapMetricSelect').onchange=e=>{key=e.target.value;updateMetric()};
@@ -4576,5 +4566,5 @@ function initDetailTableSync(onSelect) {
 </script>
 <!-- STEP 7 TABLE SCRIPT END -->
 
-</body>
+<dialog id="record" aria-labelledby="recordTitle"><form method="dialog"><button autofocus>닫기 ×</button></form><h2 id="recordTitle"></h2><figure><img src="./assets/case-example.webp" alt=""><figcaption>AI로 만든 이미지입니다 · 실제 현장 사진 아님</figcaption></figure><div id="recordBody"></div></dialog><script src="./assets/flow.js"></script></body>
 </html>
